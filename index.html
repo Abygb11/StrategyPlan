@@ -77,6 +77,12 @@ ol.l li b{color:var(--ink)}
 .edit-control{display:block;width:100%;min-height:44px;padding:10px 12px;border:1px solid #D7C8F2;border-radius:8px;background:#fff;color:var(--ink);font:inherit;line-height:1.5;resize:vertical}
 .edit-control:focus{outline:2px solid var(--v);outline-offset:2px}
 .edit-title{font-size:30px;font-weight:650;letter-spacing:-.035em;line-height:1.15}
+.edit-header{min-height:38px;resize:vertical}.brand .edit-header{max-width:260px;color:var(--ink);font-size:15px}
+.cover .edit-header{max-width:100%;color:var(--ink)}.cover h1 .edit-header{font-size:30px;font-weight:650;line-height:1.15}.cover p .edit-header{min-height:90px}
+.pgnav{display:flex;justify-content:space-between;gap:16px;margin-top:36px;padding-top:18px;border-top:1px solid var(--line)}
+.pgnav button{display:grid;gap:6px;max-width:48%;padding:12px 16px;border:1px solid var(--line);border-radius:10px;background:#fff;text-align:left}
+.pgnav button:last-of-type{margin-left:auto;text-align:right}.pgnav button:hover{border-color:var(--v);background:#FAF9FC}
+.pgnav small{color:var(--ink3);font-size:12px}.pgnav b{font-size:14px;font-weight:600;color:var(--ink)}
 .edit-interpretation{min-height:180px;margin-top:8px}
 .edit-implication{min-height:110px}
 .sim-dialog{width:min(520px,calc(100% - 32px));padding:0;border:1px solid var(--line);border-radius:16px;color:var(--ink);box-shadow:0 24px 80px rgba(22,22,26,.28)}
@@ -277,11 +283,13 @@ const sectionNodes=[...document.querySelectorAll('.page')].map(page=>{
   return {title:page.querySelector('h2'),question:page.querySelector('.q'),interpretation:interpretationTitle?.nextElementSibling,implication};
 });
 let apiAvailable=false,editToken=null,isEditing=false;
-document.querySelectorAll('.pgnav').forEach(element=>element.remove());
+const headerNodes={brand:document.querySelector('.brand div b'),eyebrow:document.querySelector('.cover .eb'),title:document.querySelector('.cover h1'),description:document.querySelector('.cover p')};
+const headerConfig={brand:'Dashboard HOMY',eyebrow:'Informe · Dashboard en Databricks',title:'Informe del Dashboard HOMY',description:headerNodes.description.textContent.trim()};
 function fieldMarkup(field,index,value,label,extra=''){
   return `<textarea class="edit-control ${extra}" data-edit-field="${field}" data-section="${index}" aria-label="${escapeHTML(label)}">${escapeHTML(value)}</textarea>`;
 }
 function renderNarrative(editing){
+  for(const [field,node] of Object.entries(headerNodes))node.innerHTML=editing?`<textarea class="edit-control edit-header" data-header-field="${field}" aria-label="Editar ${escapeHTML(field)}">${escapeHTML(headerConfig[field])}</textarea>`:escapeHTML(headerConfig[field]);
   P.forEach((section,index)=>{
     const nodes=sectionNodes[index];
     nodes.title.innerHTML=editing?fieldMarkup('title',index,section.t,`Título de ${section.t}`,'edit-title'):escapeHTML(section.t);
@@ -300,6 +308,9 @@ function renderNarrative(editing){
   document.querySelectorAll('.ni').forEach((button,index)=>{
     button.innerHTML=`<i>${escapeHTML(P[index].n)}</i>${escapeHTML(P[index].nav||P[index].t)}`;
   });
+  document.querySelectorAll('.pgnav').forEach((element,index)=>{
+    element.innerHTML=`${index?`<button type="button" data-i="${index-1}"><small>← Anterior</small><b>${escapeHTML(P[index-1].t)}</b></button>`:'<span></span>'}${index<N-1?`<button type="button" data-i="${index+1}"><small>Siguiente →</small><b>${escapeHTML(P[index+1].t)}</b></button>`:'<span></span>'}`;
+  });
   if(cur>=0)document.title=P[cur].t+' | Informe HOMY · Syderal Technologies';
 }
 function updateEditButtons(){
@@ -310,7 +321,7 @@ function updateEditButtons(){
   pdfButton.disabled=isEditing;
 }
 function collectEdits(){
-  return {sections:P.map((section,index)=>{
+  return {header:Object.fromEntries(Object.entries(headerNodes).map(([field])=>[field,document.querySelector(`[data-header-field="${field}"]`)?.value.trim()||headerConfig[field]])),sections:P.map((section,index)=>{
     const get=field=>document.querySelector(`[data-edit-field="${field}"][data-section="${index}"]`);
     const title=get('title'),question=get('question'),interpretation=get('interpretation'),implication=get('implication');
     return {
@@ -347,6 +358,7 @@ async function loadSavedHomyReport(){
     const config=await response.json();
     if(!response.ok)throw new Error(config.error||'No se pudo cargar el reporte guardado.');
     if(config){
+      Object.assign(headerConfig,config.header||{});
       if(!Array.isArray(config.sections)||config.sections.length!==N)throw new Error('La configuración guardada no coincide con las secciones del informe.');
       config.sections.forEach((section,index)=>{
         P[index].t=section.title;P[index].q=section.question;
@@ -383,6 +395,7 @@ saveButton.addEventListener('click',async()=>{
       P[index].t=section.title;P[index].q=section.question;
       P[index].i=section.interpretation;P[index].imp=section.implication||undefined;
     });
+    Object.assign(headerConfig,result.header||{});
     isEditing=false;renderNarrative(false);updateEditButtons();go(cur,false);
     try{await revokeEditSession();toast('Cambios guardados correctamente.')}
     catch(error){console.error('Los cambios se guardaron, pero no se pudo cerrar la sesión:',error);toast(`Cambios guardados. ${error.message}`)}

@@ -182,6 +182,12 @@ function normalizeHomyReport(value) {
     throw new HttpError(400, 'Las secciones del reporte HOMY no son válidas.')
   }
   return {
+    header: {
+      brand: value.header?.brand === undefined ? 'Dashboard HOMY' : text(value.header.brand, 'header.brand', 120),
+      eyebrow: value.header?.eyebrow === undefined ? 'Informe · Dashboard en Databricks' : text(value.header.eyebrow, 'header.eyebrow', 180),
+      title: value.header?.title === undefined ? 'Informe del Dashboard HOMY' : text(value.header.title, 'header.title', 180),
+      description: value.header?.description === undefined ? 'Lectura sección por sección del diagnóstico operativo de HOMY: dónde se pierde la demanda, cuánto dinero y tiempo representa y qué recomienda Syderal.' : text(value.header.description, 'header.description', 2000),
+    },
     sections: value.sections.map((section, index) => {
       object(section, `sections.${index}`)
       if (!Array.isArray(section.interpretation) || section.interpretation.length > 30) {
