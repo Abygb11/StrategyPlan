@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "api": "node --env-file=.env server.mjs",
+    "api": "node --env-file-if-exists=.env server.mjs",
     "set-password": "node scripts/set-report-password.mjs",
     "build": "vite build",
     "lint": "oxlint",
