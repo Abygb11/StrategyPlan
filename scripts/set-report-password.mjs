@@ -49,6 +49,7 @@ if (password !== confirmation) throw new Error('Las contraseñas no coinciden.')
 
 const salt = randomBytes(32).toString('hex')
 const hash = (await scrypt(password, salt, 64)).toString('hex')
+const sessionSecret = randomBytes(32).toString('hex')
 const envPath = new URL('../.env', import.meta.url)
 let lines = []
 try {
@@ -56,7 +57,11 @@ try {
 } catch (error) {
   if (error.code !== 'ENOENT') throw error
 }
-for (const [key, value] of [['REPORT_PASSWORD_SALT', salt], ['REPORT_PASSWORD_HASH', hash]]) {
+for (const [key, value] of [
+  ['REPORT_PASSWORD_SALT', salt],
+  ['REPORT_PASSWORD_HASH', hash],
+  ['REPORT_SESSION_SECRET', sessionSecret],
+]) {
   const index = lines.findIndex(line => line.startsWith(`${key}=`))
   const line = `${key}=${value}`
   if (index === -1) lines.push(line)

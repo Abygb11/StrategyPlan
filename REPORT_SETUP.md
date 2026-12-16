@@ -23,4 +23,12 @@ Para cambiar la contraseña, ejecuta `npm run set-password` otra vez y reinicia 
 
 ## Producción
 
-El servidor incluido está pensado para desarrollo local y escucha en loopback. Para publicar el reporte, despliega la API detrás de HTTPS y un proxy inverso configurado para proteger el acceso a la ruta de edición; no expongas el servidor de desarrollo de Vite a Internet.
+En Vercel, conecta un almacén **privado** de Blob al proyecto y confirma que esté disponible `BLOB_READ_WRITE_TOKEN` en los entornos Production y Preview. La función `api/[...route].js` atiende `/api/auth` y `/api/homy-report`; el reporte se guarda como un blob privado.
+
+Configura también estas variables en **Project → Settings → Environment Variables**:
+
+- `REPORT_PASSWORD_SALT` y `REPORT_PASSWORD_HASH`: los genera `npm run set-password` en `.env`.
+- `REPORT_SESSION_SECRET`: secreto aleatorio de 64 caracteres hexadecimales que el mismo comando guarda en `.env`.
+- `BLOB_READ_WRITE_TOKEN`: Vercel lo agrega al conectar Blob si seleccionas la opción de agregar el token de lectura y escritura.
+
+No subas `.env` a Git. Después de agregar o cambiar variables en Vercel, vuelve a desplegar para que la función las reciba. El frontend habilita «Editar reporte» cuando logra leer `/api/homy-report`; si sigue deshabilitado, revisa esa petición en las herramientas de red del navegador y los logs de Functions en Vercel.
