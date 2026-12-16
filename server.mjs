@@ -9,6 +9,7 @@ const host = process.env.HOST || '127.0.0.1'
 const port = Number(process.env.PORT || 3001)
 const dataDirectory = path.join(process.cwd(), 'data')
 const reportFile = path.join(dataDirectory, 'report.json')
+const homyReportFile = path.join(dataDirectory, 'homy-report.json')
 const sessions = new Map()
 const failedAuth = new Map()
 const sessionLifetime = 30 * 60 * 1000
@@ -22,6 +23,7 @@ const baseKeys = [
   'debtLP', 'fixed', 'compras', 'flete', 'merma',
 ]
 const historyKeys = ['ventas', 'dso', 'churn', 'burn', 'cash']
+const homySectionCount = 17
 class HttpError extends Error {
   constructor(status, message) {
     super(message)
@@ -167,6 +169,40 @@ function normalizeConfig(value) {
   }
 }
 
+function optionalText(value, name, limit) {
+  if (typeof value !== 'string' || value.length > limit) {
+    throw new HttpError(400, `El campo "${name}" no es válido.`)
+  }
+  return value
+}
+
+function normalizeHomyReport(value) {
+  object(value, 'reporte')
+  if (!Array.isArray(value.sections) || value.sections.length !== homySectionCount) {
+    throw new HttpError(400, 'Las secciones del reporte HOMY no son válidas.')
+  }
+  return {
+    sections: value.sections.map((section, index) => {
+      object(section, `sections.${index}`)
+      if (!Array.isArray(section.interpretation) || section.interpretation.length > 30) {
+        throw new HttpError(400, `La interpretación de la sección ${index + 1} no es válida.`)
+      }
+      if (section.implication !== null && typeof section.implication !== 'string') {
+        throw new HttpError(400, `La implicación de la sección ${index + 1} no es válida.`)
+      }
+      return {
+        title: text(section.title, `sections.${index}.title`, 180),
+        question: text(section.question, `sections.${index}.question`, 2000),
+        interpretation: section.interpretation.map((paragraph, paragraphIndex) =>
+          text(paragraph, `sections.${index}.interpretation.${paragraphIndex}`, 4000)),
+        implication: section.implication === null
+          ? null
+          : optionalText(section.implication, `sections.${index}.implication`, 4000),
+      }
+    }),
+  }
+}
+
 function authConfigured() {
   return /^[a-f\d]{128}$/i.test(process.env.REPORT_PASSWORD_HASH || '')
     && (process.env.REPORT_PASSWORD_SALT || '').length >= 16
@@ -181,11 +217,27 @@ async function readSavedReport() {
   }
 }
 
+async function readSavedHomyReport() {
+  try {
+    return normalizeHomyReport(JSON.parse(await readFile(homyReportFile, 'utf8')))
+  } catch (error) {
+    if (error.code === 'ENOENT') return null
+    throw error
+  }
+}
+
 async function saveReport(config) {
   await mkdir(dataDirectory, { recursive: true })
   const tempFile = path.join(dataDirectory, `report-${randomUUID()}.tmp`)
   await writeFile(tempFile, `${JSON.stringify(config, null, 2)}\n`, { encoding: 'utf8', mode: 0o600 })
   await rename(tempFile, reportFile)
+}
+
+async function saveHomyReport(config) {
+  await mkdir(dataDirectory, { recursive: true })
+  const tempFile = path.join(dataDirectory, `homy-report-${randomUUID()}.tmp`)
+  await writeFile(tempFile, `${JSON.stringify(config, null, 2)}\n`, { encoding: 'utf8', mode: 0o600 })
+  await rename(tempFile, homyReportFile)
 }
 
 function rateLimited(address) {
@@ -221,6 +273,11 @@ async function handle(request, response) {
   const url = new URL(request.url, `http://${request.headers.host || 'localhost'}`)
   if (url.pathname === '/api/report' && request.method === 'GET') {
     respond(response, 200, await readSavedReport())
+    return
+  }
+
+  if (url.pathname === '/api/homy-report' && request.method === 'GET') {
+    respond(response, 200, await readSavedHomyReport())
     return
   }
 
@@ -273,6 +330,17 @@ async function handle(request, response) {
     }
     const config = normalizeConfig(await readJson(request))
     await saveReport(config)
+    respond(response, 200, config)
+    return
+  }
+
+  if (url.pathname === '/api/homy-report' && request.method === 'PUT') {
+    if (!authorized(request)) {
+      respond(response, 401, { error: 'La sesión de edición venció. Vuelve a autenticarte para guardar.' })
+      return
+    }
+    const config = normalizeHomyReport(await readJson(request))
+    await saveHomyReport(config)
     respond(response, 200, config)
     return
   }

@@ -64,6 +64,8 @@ test('report API autentica, valida y conserva cambios', async t => {
 
   const initial = await fetch(`${origin}/api/report`)
   assert.equal(await initial.json(), null)
+  const initialHomy = await fetch(`${origin}/api/homy-report`)
+  assert.equal(await initialHomy.json(), null)
 
   const wrongPassword = await fetch(`${origin}/api/auth`, {
     method: 'POST',
@@ -74,6 +76,8 @@ test('report API autentica, valida y conserva cambios', async t => {
 
   const unauthorized = await fetch(`${origin}/api/report`, { method: 'PUT', body: '{}' })
   assert.equal(unauthorized.status, 401)
+  const unauthorizedHomy = await fetch(`${origin}/api/homy-report`, { method: 'PUT', body: '{}' })
+  assert.equal(unauthorizedHomy.status, 401)
 
   const authResponse = await fetch(`${origin}/api/auth`, {
     method: 'POST',
@@ -92,6 +96,29 @@ test('report API autentica, valida y conserva cambios', async t => {
   assert.equal(saved.status, 200)
   assert.deepEqual(await saved.json(), report)
 
+  const homyReport = {
+    sections: Array.from({ length: 17 }, (_, index) => ({
+      title: `Sección ${index + 1}`,
+      question: `Pregunta ${index + 1}`,
+      interpretation: [`Interpretación ${index + 1}`],
+      implication: index === 0 ? null : `Implicación ${index + 1}`,
+    })),
+  }
+  const savedHomy = await fetch(`${origin}/api/homy-report`, {
+    method: 'PUT',
+    headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' },
+    body: JSON.stringify(homyReport),
+  })
+  assert.equal(savedHomy.status, 200)
+  assert.deepEqual(await savedHomy.json(), homyReport)
+
+  const invalidHomy = await fetch(`${origin}/api/homy-report`, {
+    method: 'PUT',
+    headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' },
+    body: JSON.stringify({ ...homyReport, sections: [{ ...homyReport.sections[0], title: ' ' }, ...homyReport.sections.slice(1)] }),
+  })
+  assert.equal(invalidHomy.status, 400)
+
   const invalid = await fetch(`${origin}/api/report`, {
     method: 'PUT',
     headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' },
@@ -108,6 +135,8 @@ test('report API autentica, valida y conserva cambios', async t => {
 
   const persisted = await fetch(`${origin}/api/report`)
   assert.deepEqual(await persisted.json(), report)
+  const persistedHomy = await fetch(`${origin}/api/homy-report`)
+  assert.deepEqual(await persistedHomy.json(), homyReport)
 
   const loggedOut = await fetch(`${origin}/api/auth`, {
     method: 'DELETE',
