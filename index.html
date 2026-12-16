@@ -3,10 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Distribuidora La Sabana: reporte acordeón, diciembre 2026 (datos de ejemplo)</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&family=Roboto+Condensed:wght@600;700&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet">
+<title>Reporte financiero | Syderal Technologies</title>
 <style>
 :root{
   --bg:#FCF8FF; --space:#131616; --space2:#1E2222; --purple:#8247E5; --orbit:#5B42F3; --stellar:#FCF8FF;
@@ -512,6 +509,301 @@ body.touring #desk::after{bottom:calc(108px + var(--simh))}
   .p-spine .vt{font-size:17px}
 }
 
+/* Report workspace */
+:root{
+  --bg:#f5f7f8;--space:#183149;--space2:#203b52;--purple:#397a76;--orbit:#397a76;
+  --paper:#fff;--paper2:#fafbfc;--tint:#eef5f3;--ink:#20364a;--ink2:#4e5e6b;--ink3:#788692;
+  --line:#e4e9ec;--line2:#d5dde2;--green:#327b65;--yellow:#a77832;--red:#ad5555;
+  --font:"Segoe UI",Roboto,Arial,sans-serif;--display:"Segoe UI",Roboto,Arial,sans-serif;
+  --hh:68px;--tb:82px;
+}
+html,body{height:auto;min-height:100%;overflow-x:hidden;overflow-y:auto;background:var(--bg);color:var(--ink)}
+body{overflow-x:hidden;overflow-y:auto}
+.grid-bg{display:none}
+header{position:sticky;top:0;height:var(--hh);padding:0 28px;background:var(--space);box-shadow:0 1px 5px rgba(18,39,57,.16)}
+.brand{gap:14px}
+.syd-logo{height:30px}
+.rep-k{font-size:10px;letter-spacing:.07em;text-transform:uppercase}
+.rep-t{font-size:15px;font-weight:600}
+.chip-demo{height:23px;font-size:10px;border-color:rgba(255,255,255,.2)}
+.chip-demo::before{background:#75b5a5}
+.h-right{gap:8px;font-size:11px}
+.h-right .per{font-family:var(--font);font-size:11px}
+.hbtn{height:34px;padding:0 10px;border-radius:6px;font-size:10px}
+.hbtn.icon{width:34px}
+.hbtn.primary{background:#397a76;border-color:#397a76}
+.hbtn.primary:hover{background:#468982;border-color:#468982}
+.hbtn.primary .pl{width:23px;height:23px}
+.hsep{height:20px;margin:0 1px}
+#envStage{display:none!important}
+#report{position:relative;inset:auto;z-index:auto;display:block;min-height:calc(100vh - var(--hh));padding-bottom:30px}
+#report[hidden]{display:none}
+.toolbar{height:auto;min-height:var(--tb);padding:16px clamp(18px,3vw,42px);background:#fff;border-bottom:1px solid var(--line)}
+.tb-left{gap:12px}
+.mini-seal{width:42px;height:42px}
+.health-txt{font-size:10px}
+.health-txt b{font-size:12px}
+.tb-title h1{font-size:20px;font-weight:650;letter-spacing:-.025em}
+.tb-title p{font-size:11px;color:var(--ink3)}
+.tb-right{gap:7px;flex-wrap:wrap}
+.tbtn{height:34px;padding:0 11px;border-radius:6px;border-color:var(--line2);font-size:10px;color:var(--ink)}
+.tbtn:hover{border-color:#9bbab3;background:#f8fbfa}
+.tbtn.flip{background:var(--space);border-color:var(--space);color:#fff}
+.tbtn[aria-pressed="true"]{background:#397a76;border-color:#397a76}
+.tbtn.edit-report-btn{background:var(--space);border-color:var(--space);color:#fff}
+.tbtn.edit-report-btn:hover{background:#25475f;border-color:#25475f}
+.report-layout{display:grid;grid-template-columns:224px minmax(0,1fr);max-width:1600px;margin:0 auto}
+.section-nav{position:sticky;top:var(--hh);align-self:start;display:flex;min-height:calc(100vh - var(--hh));flex-direction:column;gap:3px;padding:24px 14px;background:#fff;border-right:1px solid var(--line)}
+.nav-caption{margin:11px 9px 5px;color:#82909b;font-size:9px;font-weight:700;letter-spacing:.1em}
+.nav-item{display:flex;width:100%;min-height:37px;align-items:center;gap:10px;padding:0 10px;border:0;border-radius:5px;text-align:left;color:#5d6c78;background:transparent;font:inherit;font-size:11px;cursor:pointer}
+.nav-item:hover{background:#f4f7f7;color:var(--ink)}
+.nav-item.active{color:#244d4e;background:#edf5f2;font-weight:650}
+.nav-item .nav-index{width:20px;color:#98a5ad;font-family:var(--mono);font-size:9px}
+.nav-item.active .nav-index{color:#397a76}
+.nav-item.nav-overview{margin-bottom:7px}
+.nav-bottom{margin-top:auto;padding:14px 9px 2px;border-top:1px solid var(--line);color:#83909a;font-size:9px;line-height:1.55}
+.report-workspace{min-width:0;padding:27px clamp(18px,3vw,42px) 36px}
+#desk{position:relative;min-height:0;padding:0;perspective:none;transition:none}
+#desk[hidden],#overviewPage[hidden]{display:none!important}
+#desk::after{display:none}
+#paper{height:auto;min-height:0;transform-style:flat}
+.face{position:relative;inset:auto}
+.face.front{display:flex;flex-direction:column;gap:14px;perspective:none}
+.face.back{display:none}
+#paper.flipped .face.front{display:none}
+#paper.flipped .face.back{display:block}
+.panel,.panel:nth-child(even),.panel.k-dec{display:none;position:relative;flex:none;width:100%;height:auto;min-height:0;transform:none!important;border:1px solid var(--line);border-radius:8px!important;color:var(--ink);background:#fff;box-shadow:0 1px 2px rgba(25,46,61,.03);backface-visibility:visible}
+.panel.open{display:block}
+.front.focus .panel{flex:none}
+.front.focus .panel.open{flex:none}
+.panel .shade,.panel .crease,.panel .p-spine{display:none}
+.panel.open .p-hit{display:none}
+.panel.open .p-sum{display:none}
+.panel.open .p-det{position:relative;inset:auto;max-height:none;overflow:visible;padding:22px clamp(18px,2.4vw,32px) 28px;opacity:1;visibility:visible;container-type:inline-size}
+.front.focus .panel:not(.open){display:none}
+.p-hit{z-index:1}
+.d-head{gap:16px;margin-bottom:16px}
+.d-head h2{font-size:25px;font-weight:650;letter-spacing:-.025em}
+.d-find{max-width:78ch;font-size:13px;font-weight:400;line-height:1.55;color:#667582}
+.fold-btn{height:32px;padding:0 10px;border-radius:5px;font-size:10px}
+.kpis{grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:0;margin-bottom:17px;border-radius:7px}
+.kpi{padding:13px 15px}
+.kpi .kl{font-size:10px}
+.kpi .kv{font-size:23px;font-weight:650}
+.kpi .kn{font-size:10px}
+.card,.med,.stp,.opt{border-radius:7px}
+.card{padding:15px 16px 12px}
+.card h3{font-size:12px}
+.card .cs{font-size:10px}
+.charts{gap:12px}
+.legend{font-size:10px}
+.ax{font-family:var(--font);font-size:10px}
+.axm{font-size:11px}
+.hz{padding:12px 14px;border-radius:6px;border-left-width:3px}
+.hz h3{font-size:12px}
+.hz p{font-size:12px;line-height:1.55}
+.quote{font-size:18px}
+.intro-grid{grid-template-columns:minmax(180px,.7fr) minmax(0,1.4fr);gap:12px}
+.headline{border-radius:7px;padding:18px}
+.headline .hv{font-size:43px}
+.headline .hl{font-size:12px}
+.headline .hc{font-size:10px}
+.sec{font-size:17px;margin:20px 0 9px}
+.plain,.cause,.med p,.stp p{font-size:11px}
+.cause{height:35px}
+.meds,.opts,.steps{gap:10px}
+.med{padding:13px 14px}
+.med h3,.stp h3{font-size:12px}
+.opt{padding:15px}
+.opt h3{font-size:14px}
+.opt p{font-size:11px}
+.opt dt{font-size:9px}
+.opt dd{font-size:14px}
+.back-in{position:relative;inset:auto;min-height:0;max-height:none;overflow:visible;padding:22px clamp(18px,2.4vw,32px);border:1px solid var(--line);border-radius:8px;box-shadow:0 1px 2px rgba(25,46,61,.03);container-type:inline-size}
+.back-in::before{display:none}
+.back-grid{gap:12px}
+.fichas{gap:12px}
+.ficha table{font-size:11px}
+.ficha td:last-child{font-size:12px}
+.ficha td{padding:4px 0}
+.ribbon-tab{right:25px;z-index:4;background:#397a76}
+.front.overview .panel{--ry:0deg;--sh:0;transform:none;box-shadow:none}
+#overviewPage{min-width:0}
+.overview-head{display:flex;align-items:flex-end;justify-content:space-between;gap:18px;margin:0 0 19px}
+.overview-head h2{margin:0;color:var(--space);font-size:23px;font-weight:650;letter-spacing:-.03em}
+.overview-head p{margin:6px 0 0;color:#778590;font-size:11px}
+.overview-period{color:#6e7c87;font-size:10px;white-space:nowrap}
+.overview-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:11px;margin-bottom:15px}
+.overview-kpi{padding:16px;border:1px solid var(--line);border-radius:7px;background:#fff}
+.overview-kpi label{display:block;color:#6b7985;font-size:10px}
+.overview-kpi strong{display:block;margin-top:8px;color:#1b344a;font-size:23px;font-weight:650;letter-spacing:-.03em}
+.overview-kpi small{display:block;margin-top:5px;color:#82909a;font-size:9px}
+.overview-grid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(250px,.8fr);gap:12px}
+.overview-card{min-width:0;padding:17px;border:1px solid var(--line);border-radius:7px;background:#fff}
+.overview-card h3{margin:0;color:#213b50;font-size:12px;font-weight:650}
+.overview-card .sub{margin:5px 0 12px;color:#86929c;font-size:10px}
+.overview-card .line-chart{width:100%;height:auto}
+.overview-insight{display:flex;flex-direction:column}
+.overview-insight .st{font-size:10px}
+.overview-insight p{margin:15px 0;color:#526372;font-size:12px;line-height:1.6}
+.overview-insight .overview-link{margin-top:auto}
+.overview-link{display:inline-flex;align-items:center;gap:6px;padding:0;border:0;color:#35756f;background:none;font:inherit;font-size:10px;font-weight:650;cursor:pointer}
+.overview-link:hover{text-decoration:underline}
+.overview-footer{display:flex;justify-content:space-between;gap:14px;margin-top:25px;padding-top:12px;border-top:1px solid var(--line);color:#89959e;font-size:9px}
+.dialog-backdrop[hidden]{display:none}
+.dialog-backdrop{position:fixed;inset:0;z-index:100;display:grid;place-items:center;padding:16px;background:rgba(18,36,51,.52);backdrop-filter:blur(2px)}
+.dialog-card{position:relative;width:min(100%,410px);max-height:90vh;overflow:auto;padding:28px;border:1px solid #e1e7ea;border-radius:9px;background:#fff;box-shadow:0 24px 64px rgba(11,28,42,.22)}
+.dialog-close{position:absolute;top:12px;right:13px;width:30px;height:30px;border:0;border-radius:5px;background:transparent;color:#73818c;font-size:24px;cursor:pointer}
+.dialog-close:hover{background:#f0f3f5}
+.dialog-icon{display:grid;width:36px;height:36px;place-items:center;margin-bottom:15px;border-radius:7px;background:#edf4f2;color:#356e67;font-size:17px;font-weight:650}
+.dialog-card h2{margin:0;color:#1c354a;font-size:19px;font-weight:650}
+.dialog-card>p{margin:8px 0 20px;color:#73808a;font-size:11px;line-height:1.55}
+.dialog-card form label{display:block;margin-bottom:6px;color:#4e5e6b;font-size:10px;font-weight:600}
+.dialog-card input,.edit-fields input,.edit-fields textarea{width:100%;min-height:35px;padding:8px 9px;border:1px solid #d5dde2;border-radius:5px;color:#263c50;background:#fff;font:inherit;font-size:11px}
+.dialog-card input:focus,.edit-fields input:focus,.edit-fields textarea:focus{outline:2px solid rgba(57,122,118,.2);border-color:#579188}
+.dialog-primary{width:100%;height:37px;margin-top:15px;border:0;border-radius:5px;color:#fff;background:#183149;font:inherit;font-size:11px;font-weight:600;cursor:pointer}
+.dialog-primary:hover{background:#254961}
+.form-error{min-height:17px;margin:6px 0 0;color:#a84949;font-size:10px}
+.editor-card{width:min(100%,880px);padding:25px;display:flex;flex-direction:column}
+.editor-heading{display:flex;align-items:center;justify-content:space-between;gap:14px;padding-right:25px}
+.editor-heading h2{font-size:20px}
+.editor-heading .eyebrow{margin-bottom:5px}
+.secure-mark{padding:5px 8px;border-radius:4px;color:#387367;background:#edf5f2;font-size:9px}
+.editor-intro{margin:9px 0 15px!important}
+.edit-fields{display:grid;gap:9px;overflow:auto;padding:1px 3px 4px;max-height:62vh}
+.edit-group{border:1px solid var(--line);border-radius:6px;background:#fff}
+.edit-group summary{padding:11px 13px;color:#2d465b;font-size:11px;font-weight:650;cursor:pointer}
+.edit-group-body{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding:0 13px 13px}
+.edit-field{display:grid;gap:4px;color:#667582;font-size:9px}
+.edit-field.full{grid-column:1/-1}
+.edit-field textarea{min-height:60px;resize:vertical}
+.edit-table-wrap{overflow:auto;grid-column:1/-1}
+.edit-table{min-width:580px;width:100%;border-collapse:collapse}
+.edit-table th,.edit-table td{padding:6px;border-bottom:1px solid #edf0f2;font-size:9px;text-align:left}
+.edit-table input{min-width:70px}
+.editor-footer{display:flex;justify-content:flex-end;gap:8px;padding-top:15px}
+.toast-message{position:fixed;right:22px;bottom:20px;z-index:110;max-width:min(420px,calc(100vw - 32px));padding:11px 15px;border:1px solid #d7e5df;border-radius:6px;color:#2b5a4d;background:#f3f8f6;box-shadow:0 8px 24px rgba(20,46,40,.12);font-size:10px}
+.load-error{margin:12px clamp(18px,3vw,42px) 0;padding:11px 14px;border:1px solid #ead8b4;border-radius:6px;color:#715421;background:#fbf7ed;font-size:11px;line-height:1.5}
+.load-error[hidden]{display:none}
+.tbtn:disabled{opacity:.55;cursor:not-allowed}
+#closeBtn{display:none}
+@media(max-width:1050px){
+  .report-layout{grid-template-columns:190px minmax(0,1fr)}
+  .overview-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .overview-grid{grid-template-columns:1fr}
+}
+@media(max-width:760px){
+  :root{--hh:58px;--tb:auto}
+  header{height:var(--hh);padding:0 14px}
+  .rep-k,.chip-demo,.vsep{display:none}
+  .syd-logo{height:25px}
+  .rep-t{font-size:12px}
+  .h-right .per{display:none}
+  .hctl{gap:5px}
+  .hctl #tourBtn,.hctl #prevBtn,.hctl #nextBtn,.hctl #ovBtn{display:none}
+  .toolbar{padding:13px 16px;align-items:flex-start}
+  .tb-left{max-width:45%}
+  .mini-seal,.health-txt{display:none}
+  .tb-title h1{font-size:16px}
+  .tb-title p{font-size:9px}
+  .tb-right{justify-content:flex-end}
+  .tb-right .tbtn{height:31px;padding:0 8px;font-size:9px}
+  .report-layout{display:block}
+  .section-nav{position:sticky;top:var(--hh);z-index:5;min-height:0;flex-direction:row;gap:4px;overflow-x:auto;padding:8px 12px;border-right:0;border-bottom:1px solid var(--line);scrollbar-width:none}
+  .section-nav::-webkit-scrollbar{display:none}
+  .nav-caption,.nav-bottom{display:none}
+  .nav-item{width:auto;min-width:max-content;min-height:32px;padding:0 9px;font-size:9px}
+  .nav-item .nav-index{width:auto}
+  .report-workspace{padding:18px 14px 25px}
+  .overview-head{align-items:flex-start;flex-direction:column;gap:5px}
+  .overview-head h2{font-size:20px}
+  .overview-kpis{gap:8px}
+  .overview-kpi{padding:12px}
+  .overview-kpi strong{font-size:19px}
+  .overview-grid{gap:9px}
+  .report-footer{flex-direction:column}
+  .section-sidebar{overflow-x:auto}
+  .panel.open .p-det,.back-in{padding:18px 15px 22px}
+  .d-head h2{font-size:21px}
+  .d-find{font-size:12px}
+  .intro-grid,.dc-grid,.prop-grid,.meds,.opts{grid-template-columns:1fr}
+  .steps{grid-template-columns:1fr 1fr}
+  .quote{font-size:16px}
+  #sim{padding:14px 16px;max-height:78vh}
+  .dialog-card{padding:23px 19px}
+  .editor-card{padding:19px 14px}
+  .editor-heading{align-items:flex-start;flex-direction:column}
+  .edit-group-body{grid-template-columns:1fr}
+}
+@media(max-width:460px){
+  .brand{gap:8px}
+  .rep-t{max-width:150px;overflow:hidden;text-overflow:ellipsis}
+  .h-right{gap:4px}
+  .hbtn{width:30px;height:30px;padding:0;justify-content:center}
+  .hbtn.primary{width:auto;padding:0 5px}
+  .hbtn.primary #tourTxt{display:none}
+  .toolbar{display:block}
+  .tb-left{max-width:none}
+  .tb-right{margin-top:10px;justify-content:flex-start}
+  .overview-kpi strong{font-size:17px}
+  .overview-kpi label{font-size:9px}
+  .steps{grid-template-columns:1fr}
+  .sim-out{gap:8px}
+  .sim-res{min-width:0}
+}
+@media print{
+  @page{size:A4;margin:18mm 16mm 20mm;@bottom-right{content:"Página " counter(page);font:8pt var(--font);color:#7a8790}}
+  html,body{width:auto;height:auto;min-height:0;overflow:visible;background:#fff!important}
+  body>*:not(#report){display:none!important}
+  header,.toolbar,.section-nav,#sim,#caption,#tip,.ribbon-tab,.fold-btn,.p-hit,.p-sum,.p-spine,.shade,.crease,.dialog-backdrop{display:none!important}
+  #report{position:static!important;display:block!important;min-height:0!important;padding:0!important}
+  .report-layout{display:block!important;max-width:none!important}
+  .report-workspace{padding:0!important}
+  #overviewPage{display:none!important}
+  #desk{display:block!important;padding:0!important}
+  #paper{height:auto!important}
+  .face.front{display:block!important}
+  .panel,.front.focus .panel:not(.open){display:block!important;width:auto!important;height:auto!important;min-height:0!important;margin:0 0 13mm!important;border:0!important;border-radius:0!important;box-shadow:none!important;background:#fff!important;break-inside:auto!important;color:#1d3448!important}
+  .panel.open .p-det{display:block!important;position:static!important;max-height:none!important;padding:0!important;overflow:visible!important;opacity:1!important;visibility:visible!important}
+  .d-head h2,.panel h2,.panel h3,.panel .sec{break-after:avoid}
+  .card,.kpi,.med,.stp,.opt,.hz,.headline{break-inside:avoid}
+  .panel .d-find,.panel p,.panel li,.panel td,.panel th{color:#435361!important}
+  #paper.flipped .face.front{display:none!important}
+  #paper.flipped .face.back{display:block!important}
+  .back-in{position:static!important;overflow:visible!important;padding:0!important;border:0!important;box-shadow:none!important}
+  .front.overview .panel{transform:none!important}
+  .chart,.charts,.scrollx{break-inside:avoid}
+}
+.pdf-report{max-width:none!important;margin:0!important;padding:0!important;color:#20364a!important;background:#fff!important;font-family:Arial,sans-serif}
+.pdf-report .print-cover{min-height:245mm;padding:20mm 10mm 12mm;break-after:page}
+.pdf-report .print-logo{width:205px;height:auto;margin-bottom:32mm}
+.pdf-report .print-cover .eyebrow{margin:0 0 8mm;color:#397a76;font-size:10pt;font-weight:700;letter-spacing:.1em}
+.pdf-report .print-cover h1{max-width:145mm;margin:0 0 18mm;color:#183149;font-size:31pt;line-height:1.15}
+.pdf-report .print-cover dl{display:grid;grid-template-columns:1fr 1fr;gap:9mm 12mm;margin:0 0 24mm}
+.pdf-report .print-cover dt{margin-bottom:2mm;color:#788692;font-size:9pt}
+.pdf-report .print-cover dd{margin:0;color:#20364a;font-size:12pt;font-weight:600}
+.pdf-report .print-cover h2{padding-bottom:3mm;border-bottom:1px solid #d5dde2;color:#183149;font-size:15pt}
+.pdf-report .print-cover ol{columns:2;column-gap:12mm;padding-left:6mm;color:#4e5e6b;font-size:10pt;line-height:2}
+.pdf-report .print-section{break-before:page;break-inside:auto}
+.pdf-report #overviewPage{display:block!important}
+.pdf-report #desk{display:block!important}
+.pdf-report .overview-head h2,.pdf-report .print-section>h1{color:#183149;font-size:22pt}
+.pdf-report .overview-kpis{grid-template-columns:repeat(2,1fr)}
+.pdf-report .overview-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.pdf-report .overview-card,.pdf-report .overview-kpi,.pdf-report .card,.pdf-report .kpi,.pdf-report .med,.pdf-report .stp,.pdf-report .opt,.pdf-report .hz{break-inside:avoid;box-shadow:none}
+.pdf-report .print-section .panel{break-before:page}
+.pdf-report .panel.open .p-det{padding:0!important}
+.pdf-report .back-in{padding:0!important}
+.pdf-report .print-footer{position:fixed;right:0;bottom:-13mm;left:0;padding-top:3mm;border-top:1px solid #d5dde2;color:#788692;font-size:8pt}
+.pdf-report .print-footer::after{float:right;content:"Página " counter(page)}
+.pdf-report .toolbar,.pdf-report .section-nav,.pdf-report .fold-btn,.pdf-report .hz-go,.pdf-report .overview-link,.pdf-report .load-error{display:none!important}
+.pdf-report .overview-footer{display:none}
+@media print{
+  .pdf-report .print-cover{break-after:page}
+  .pdf-report .print-section{break-before:page}
+  .pdf-report .print-section .panel{break-before:page}
+}
+
 </style>
 </head>
 <body>
@@ -557,7 +849,7 @@ body.touring #desk::after{bottom:calc(108px + var(--simh))}
 </main>
 
 <!-- Reporte desplegado -->
-<div id="report" hidden>
+<div id="report">
   <div class="toolbar">
     <div class="tb-left">
       <div class="mini-seal seal" id="miniSeal" role="img"></div>
@@ -565,17 +857,26 @@ body.touring #desk::after{bottom:calc(108px + var(--simh))}
       <div class="tb-title"><h1 id="tbTitle">Reporte de diciembre 2026</h1><p id="tbSub">Del pedido del cliente a la decisión. Tocá un panel para abrirlo.</p></div>
     </div>
     <div class="tb-right">
+      <button class="tbtn" id="pdfBtn" type="button" disabled>Descargar PDF</button>
+      <button class="tbtn edit-report-btn" id="editBtn" type="button" disabled>Editar reporte</button>
       <span class="compare-hint" id="cmpHint" aria-live="polite"></span>
       <button class="tbtn" id="cmpBtn" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="7.5" height="16" rx="1.5"/><rect x="13.5" y="4" width="7.5" height="16" rx="1.5"/></svg>Comparar</button>
       <button class="tbtn" id="simBtn" type="button" aria-pressed="false" aria-controls="sim"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg>Simulador<span class="int-dot">Interactivo</span></button>
       <button class="tbtn flip" id="flipBtn" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 0 1 14-5.3L20 9"/><path d="M20 4v5h-5"/><path d="M20 12a8 8 0 0 1-14 5.3L4 15"/><path d="M4 20v-5h5"/></svg><span id="flipTxt">Dar vuelta: finanzas core</span></button>
     </div>
   </div>
-  <div id="desk">
-    <div id="paper">
-      <div class="face front overview" id="front" aria-label="Frente del reporte"></div>
-      <div class="face back" id="back" aria-label="Reverso del reporte: finanzas core"><div class="back-in" id="backIn"></div></div>
-      <button class="ribbon-tab" id="ribbon" type="button" aria-label="Abrir simulador de escenarios">¿Y si…?</button>
+  <div id="loadError" class="load-error" role="alert" hidden></div>
+  <div class="report-layout">
+    <aside class="section-nav" id="sectionNav" aria-label="Secciones del reporte"></aside>
+    <div class="report-workspace">
+      <section id="overviewPage" aria-label="Resumen ejecutivo"></section>
+      <div id="desk" hidden>
+        <div id="paper">
+          <div class="face front overview" id="front" aria-label="Frente del reporte"></div>
+          <div class="face back" id="back" aria-label="Reverso del reporte: finanzas core"><div class="back-in" id="backIn"></div></div>
+          <button class="ribbon-tab" id="ribbon" type="button" aria-label="Abrir simulador de escenarios">¿Y si…?</button>
+        </div>
+      </div>
     </div>
   </div>
 </div>
@@ -599,6 +900,44 @@ body.touring #desk::after{bottom:calc(108px + var(--simh))}
 </section>
 <div id="caption" role="status" aria-live="polite"><div class="cap-top"><span class="cap-n"></span><button type="button" id="capStop" class="cap-x">Detener</button></div><p></p><div class="cap-bar"><i></i></div></div>
 <div id="tip" role="tooltip"></div>
+<div id="authDialog" class="dialog-backdrop" hidden>
+  <section class="dialog-card" role="dialog" aria-modal="true" aria-labelledby="authTitle">
+    <button class="dialog-close" id="authClose" type="button" aria-label="Cerrar">×</button>
+    <div class="dialog-icon" aria-hidden="true">S</div>
+    <h2 id="authTitle">Editar reporte</h2>
+    <p>Ingresa la contraseña autorizada para continuar.</p>
+    <form id="authForm">
+      <label for="authPassword">Contraseña</label>
+      <input id="authPassword" type="password" autocomplete="current-password" required>
+      <div id="authError" class="form-error" role="alert"></div>
+      <button class="dialog-primary" type="submit">Continuar</button>
+    </form>
+  </section>
+</div>
+<div id="editorDialog" class="dialog-backdrop" hidden>
+  <section class="dialog-card editor-card" role="dialog" aria-modal="true" aria-labelledby="editorTitle">
+    <button class="dialog-close" id="editorClose" type="button" aria-label="Cerrar">×</button>
+    <div class="editor-heading"><div><p class="eyebrow">MODO DE EDICIÓN</p><h2 id="editorTitle">Contenido del reporte</h2></div><span class="secure-mark">Sesión protegida</span></div>
+    <p class="editor-intro">Edita datos fuente y textos. Los indicadores y gráficos se recalculan con los cambios.</p>
+    <div id="editFields" class="edit-fields"></div>
+    <div class="editor-footer">
+      <button class="tbtn" id="cancelEdit" type="button">Cancelar edición</button>
+      <button class="tbtn edit-report-btn" id="saveEdit" type="button">Guardar cambios</button>
+    </div>
+    <p id="editorError" class="form-error" role="alert"></p>
+  </section>
+</div>
+<div id="confirmDialog" class="dialog-backdrop" hidden>
+  <section class="dialog-card confirm-card" role="dialog" aria-modal="true" aria-labelledby="confirmTitle">
+    <h2 id="confirmTitle">¿Descartar cambios?</h2>
+    <p>Los cambios que no hayas guardado se perderán.</p>
+    <div class="editor-footer">
+      <button class="tbtn" id="keepEditing" type="button">Seguir editando</button>
+      <button class="tbtn edit-report-btn" id="discardChanges" type="button">Descartar cambios</button>
+    </div>
+  </section>
+</div>
+<div id="toast" class="toast-message" role="status" hidden></div>
 
 <script>
 (() => {
@@ -628,6 +967,7 @@ const FMT = {
   x1: v => fx(v, 1) + '×',
 };
 const fmt = (f, v) => FMT[f](v);
+const escapeHTML = value => String(value).replace(/[&<>"']/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[char]));
 
 /* ---------- Datos base de ejemplo (noviembre 2026, millones de colones) ---------- */
 const MES = ['Dic', 'Ene', 'Feb', 'Mar', 'Abr', 'May', 'Jun', 'Jul', 'Ago', 'Sep', 'Oct', 'Nov'];
@@ -649,6 +989,19 @@ const B = {
   cash: 168, debtCP: 310, otherCP: 90, debtLP: 670, fixed: 1120,
   debt: [['Banco A', 62], ['Banco B', 24], ['Arrendadora', 14]],
   compras: 352.4, flete: 18.2, merma: 8.5,
+};
+const REPORT_META = {
+  clientName: 'Distribuidora La Sabana',
+  title: 'Reporte de diciembre 2026',
+  reportDate: '30 de noviembre de 2026',
+  meetingDate: '12 de noviembre de 2026',
+  period: 'Noviembre 2026',
+};
+const REPORT_COPY = {
+  quote: 'Vendemos más que nunca, pero cada mes hay menos plata en el banco. ¿Qué está pasando y qué hacemos?',
+  summary: 'Las ventas crecen, pero convertir ese crecimiento en liquidez sigue siendo el reto principal.',
+  recommendation: 'Cobrar a 30 días, ajustar precio y costo 2 % y bajar la dependencia de tres clientes.',
+  conclusion: 'La empresa es rentable, pero el capital de trabajo absorbe más que la utilidad neta.',
 };
 const SKU = [
   ['Café molido 500 g', 4.8, 24], ['Detergente 3 kg', 5.6, 18], ['Aceite 1 L', 6.1, 12], ['Frijol negro 1 kg', 4.9, 11],
@@ -694,7 +1047,7 @@ function model(s) {
   const recomp = clamp(B.rec - .5 * Math.max(0, s.p), 50, 95);
   const skus = SKU.map(([n, sh, m]) => ({ n, sh, m: (1 - (1 - m / 100) * (1 + c) / (1 + p)) * 100 }));
   const canal = CANAL.map(([n, sh, m]) => ({ n, sh, m: (1 - (1 - m / 100) * (1 + c) / (1 + p)) * 100 }));
-  const top3 = 38;
+  const top3 = B.top.reduce((total, [, share]) => total + share, 0);
   const sc = {
     ventas: clamp(55 + yoy * 1.6 - (top3 - 30), 0, 100),
     clientes: clamp(100 - churn * 14 - (50 - nps) * .6 + (ltvcac - 3) * 1.2, 0, 100),
@@ -714,11 +1067,78 @@ const LVLCOL = { green: '#177A52', yellow: '#8F5700', red: '#C42B45' };
 const stChip = v => `<span class="st s-${lvl(v)}">${LVLTXT[lvl(v)]}</span>`;
 
 /* ---------- Estado ---------- */
-const BASE = { p: 0, c: 0, dso: 38, o: 0 };
+const BASE = { p: 0, c: 0, dso: B.dso, o: 0 };
 const state = { decision: null, opened: false, open: [], compare: false, flipped: false, sim: { ...BASE }, simOpen: false, busy: false };
 let M = model(state.sim);
-const M0 = model(BASE);
+let M0 = model(BASE);
 const last = {};        // últimos valores mostrados, para animar conteos
+let reportToken = '';
+let savedConfig = null;
+let editSnapshot = null;
+let draftConfig = null;
+let noticeTimer = null;
+const EDIT_BASE_KEYS = ['R', 'C', 'prev', 'yearAgo', 'orders', 'mrrShare', 'conv', 'clients', 'cac', 'churn', 'prom', 'pas', 'det', 'rec', 'inv', 'dso', 'dpo', 'fill', 'logist', 'personal', 'admin', 'da', 'int', 'tax', 'capex', 'princ', 'grow', 'cash', 'debtCP', 'otherCP', 'debtLP', 'fixed', 'compras', 'flete', 'merma'];
+const EDIT_HISTORY_KEYS = ['ventas', 'dso', 'churn', 'burn', 'cash'];
+const EDIT_LABELS = {
+  R: 'Ingresos del mes (₡ millones)', C: 'Costo de ventas (₡ millones)', prev: 'Ingresos del mes anterior (₡ millones)',
+  yearAgo: 'Ingresos del mismo mes, año anterior (₡ millones)', orders: 'Pedidos del mes', mrrShare: 'Participación de ingresos recurrentes (proporción)',
+  conv: 'Conversión de ventas (%)', clients: 'Clientes activos', cac: 'Costo de adquisición (₡ millones)',
+  churn: 'Churn mensual (%)', prom: 'Promotores NPS (%)', pas: 'Pasivos NPS (%)', det: 'Detractores NPS (%)',
+  rec: 'Probabilidad de recompra (%)', inv: 'Inventario (₡ millones)', dso: 'Días de cobro', dpo: 'Días de pago',
+  fill: 'Fill rate (%)', logist: 'Logística (₡ millones)', personal: 'Personal (₡ millones)', admin: 'Administración (₡ millones)',
+  da: 'Depreciación y amortización (₡ millones)', int: 'Intereses (₡ millones)', tax: 'Tasa de impuestos (proporción)',
+  capex: 'Inversión CAPEX (₡ millones)', princ: 'Amortización de deuda (₡ millones)', grow: 'Crecimiento del capital de trabajo (proporción)',
+  cash: 'Caja disponible (₡ millones)', debtCP: 'Deuda de corto plazo (₡ millones)', otherCP: 'Otros pasivos de corto plazo (₡ millones)',
+  debtLP: 'Deuda de largo plazo (₡ millones)', fixed: 'Activo fijo (₡ millones)', compras: 'Compras (₡ millones)',
+  flete: 'Flete (₡ millones)', merma: 'Merma (₡ millones)',
+}
+const EDIT_HISTORY_LABELS = {
+  ventas: 'Ingresos mensuales (₡ millones)', dso: 'Días de cobro', churn: 'Churn mensual (%)',
+  burn: 'Consumo de caja (₡ millones)', cash: 'Caja disponible (₡ millones)',
+}
+function currentConfig() {
+  return {
+    metadata: { ...REPORT_META },
+    panels: PANELS.map(panel => panel.t),
+    base: Object.fromEntries(EDIT_BASE_KEYS.map(key => [key, B[key]])),
+    history: Object.fromEntries(EDIT_HISTORY_KEYS.map(key => [key, [...H[key]]])),
+    products: SKU.map(row => [...row]),
+    channels: CANAL.map(row => [...row]),
+    topClients: B.top.map(row => [...row]),
+    debtSources: B.debt.map(row => [...row]),
+    copy: { ...REPORT_COPY },
+  }
+}
+function applyConfig(config) {
+  Object.assign(REPORT_META, config.metadata)
+  Object.assign(REPORT_COPY, config.copy)
+  PANELS.forEach((panel, index) => { panel.t = config.panels[index] })
+  Object.assign(B, config.base, {
+    top: config.topClients.map(row => [...row]),
+    debt: config.debtSources.map(row => [...row]),
+  })
+  EDIT_HISTORY_KEYS.forEach(key => { H[key].splice(0, H[key].length, ...config.history[key]) })
+  SKU.splice(0, SKU.length, ...config.products.map(row => [...row]))
+  CANAL.splice(0, CANAL.length, ...config.channels.map(row => [...row]))
+  BASE.dso = B.dso
+  state.sim = { ...BASE }
+  sims.p.value = BASE.p
+  sims.c.value = BASE.c
+  sims.dso.value = BASE.dso
+  sims.o.value = BASE.o
+  M = model(state.sim)
+  M0 = model(BASE)
+  Object.keys(last).forEach(key => delete last[key])
+  paintSliders()
+  paintSeals(M)
+  renderMetadata()
+  renderNavigation()
+  renderFront(false)
+  renderOverview()
+  if (state.flipped) renderBack(false)
+  if (state.open.length) state.open.forEach(index => renderDetail(index, false))
+  applyOpen()
+}
 
 /* ---------- Números animados ---------- */
 const N = (k, v, f) => `<b class="n" data-k="${k}" data-v="${v}" data-f="${f}">${fmt(f, v)}</b>`;
@@ -779,10 +1199,10 @@ function hbars(rows, o) {
   let g = '';
   rows.forEach((r, i) => {
     const y = 4 + i * rh, bw = Math.max(2, (W - L - Rr) * r.v / max);
-    g += `<text class="ax" x="0" y="${y + rh / 2 + 4}" style="font-size:13px;fill:var(--ink2)">${r.n}</text>`;
+    g += `<text class="ax" x="0" y="${y + rh / 2 + 4}" style="font-size:13px;fill:var(--ink2)">${escapeHTML(r.n)}</text>`;
     g += `<rect x="${L}" y="${y + 8}" width="${W - L - Rr}" height="${rh - 16}" rx="4" fill="#F1ECF8"/>`;
     g += `<rect class="${o.anim ? 'growx' : ''}" style="animation-delay:${i * 80}ms" x="${L}" y="${y + 8}" width="${bw}" height="${rh - 16}" rx="4" fill="${r.c}" tabindex="0" ${tip(r.n, r.t)}/>`;
-    g += `<text class="axm" x="${L + bw + 8}" y="${y + rh / 2 + 5}">${r.lab}</text>`;
+    g += `<text class="axm" x="${L + bw + 8}" y="${y + rh / 2 + 5}">${escapeHTML(r.lab)}</text>`;
   });
   return `<svg viewBox="0 0 ${W} ${Hh}" role="img" aria-label="${o.aria}">${g}</svg>`;
 }
@@ -829,7 +1249,7 @@ function summary(a, m) {
     rent: [N('s.p.gm', m.gm * 100, 'p1'), 'Margen bruto ponderado', [['SKU estrella', '3'], ['SKU lastre', String(m.skus.filter(x => x.m < 0).length)]], spark(m.skus.map(x => x.m), '#8247E5'),
       m.skus.some(x => x.m < 0) ? 'Leche UHT y azúcar se venden con pérdida.' : 'Ningún producto se vende con pérdida.', 'Margen de 8 SKU, de mayor a menor'],
   }[a.k];
-  return `<h2 class="sum-title">${a.t}</h2>${stChip(sc)}<div class="sum-hero"><div class="v">${S[0]}</div><div class="l">${S[1]}</div></div><p class="sum-find">${S[4]}</p>
+  return `<h2 class="sum-title">${escapeHTML(a.t)}</h2>${stChip(sc)}<div class="sum-hero"><div class="v">${S[0]}</div><div class="l">${S[1]}</div></div><p class="sum-find">${S[4]}</p>
   <div class="sum-spark">${S[3]}<div class="sk-l">${S[5]}</div></div>
   <div class="sum-mini">${S[2].map(([l, v]) => `<div>${l}<b>${v}</b></div>`).join('')}</div>${cue}`;
 }
@@ -839,11 +1259,11 @@ function spineVal(a, m) {
 
 /* ---------- Hallazgos (cierre de cada panel de indicadores) ---------- */
 const HZ = {
-  ventas: m => `El crecimiento es real, pero frágil. Perder a Súper Roble (${fmt('M', m.R * .17)} al mes) borraría más de un año de crecimiento.`,
+  ventas: m => `El crecimiento es real, pero frágil. Perder a ${escapeHTML(B.top[0][0])} (${fmt('M', m.R * B.top[0][1] / 100)} al mes) borraría más de un año de crecimiento.`,
   clientes: m => `Los clientes valen ${fmt('x1', m.ltvcac)} lo que cuesta conseguirlos, pero el churn pasó de 1,4 % a ${fmt('p1', m.churn)}: son unos ${fmt('n0', (m.churn - 1.4) / 100 * B.clients)} clientes más perdidos por mes.`,
   oper: m => `La bodega cumple (fill rate ${fmt('p1', m.fill)}), pero la plata se queda en la calle: cada día de cobro amarra ${fmt('M', m.R / 30)}.`,
-  riesgo: m => m.runway === Infinity ? 'Con este escenario el problema de caja desaparece. Queda pendiente repartir la deuda: 62 % está en un solo banco.' : `El problema no es de rentabilidad, es de caja: a este ritmo llega a cero en ${FUT[Math.min(23, Math.floor(m.runway))]}. Y 62 % de la deuda está en un solo banco.`,
-  rent: m => { const l = m.skus.filter(x => x.m < 0); return l.length ? `${l.map(x => x.n).join(' y ')} pierden plata: ${fmt('M', m.R * l.reduce((a, x) => a + x.sh, 0) / 100)} de ventas al mes con margen negativo.` : 'Con este escenario ningún producto pierde plata; el siguiente paso es empujar café y detergente.'; },
+  riesgo: m => m.runway === Infinity ? `Con este escenario el problema de caja desaparece. Queda pendiente repartir la deuda: ${fx(B.debt[0][1], 0)} % está en ${escapeHTML(B.debt[0][0])}.` : `El problema no es de rentabilidad, es de caja: a este ritmo llega a cero en ${FUT[Math.min(23, Math.floor(m.runway))]}. Y ${fx(B.debt[0][1], 0)} % de la deuda está en ${escapeHTML(B.debt[0][0])}.`,
+  rent: m => { const l = m.skus.filter(x => x.m < 0); return l.length ? `${l.map(x => escapeHTML(x.n)).join(' y ')} pierden plata: ${fmt('M', m.R * l.reduce((a, x) => a + x.sh, 0) / 100)} de ventas al mes con margen negativo.` : 'Con este escenario ningún producto pierde plata; el siguiente paso es empujar café y detergente.'; },
   back: m => `La empresa es rentable (margen neto ${fmt('p1', m.ni / m.R * 100)}), pero el capital de trabajo absorbe ${fmt('M1', m.dWC)} al mes, ${m.dWC > m.ni ? 'más que' : 'frente a'} la utilidad de ${fmt('M1', m.ni)}.`,
 };
 const hz = (t, link) => `<div class="hz"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><div><h3>Hallazgo</h3><p>${t}</p>${link || ''}</div></div>`;
@@ -859,7 +1279,7 @@ function detail(a, m, anim) {
   return detailInd(a, m, anim) + hz(HZ[a.k](m), `<button class="hz-go" type="button" data-goto="6">Ver la propuesta</button>`);
 }
 function detailInd(a, m, anim) {
-  const head = (find) => `<div class="d-head"><div><h2>${a.t}</h2>${stChip(m.sc[a.k])}<p class="d-find">${find}</p></div>
+  const head = (find) => `<div class="d-head"><div><h2>${escapeHTML(a.t)}</h2>${stChip(m.sc[a.k])}<p class="d-find">${find}</p></div>
     <button class="fold-btn" type="button" data-fold><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 12h16M8 8l-4 4 4 4M16 8l4 4-4 4"/></svg>Plegar</button></div>`;
   const ghost = simOn();
   if (a.k === 'ventas') {
@@ -867,13 +1287,14 @@ function detailInd(a, m, anim) {
       series: [{ v: H.ventas.slice(0, 11).concat(B.R), c: '#8247E5', name: 'Ventas', f: v => fmt('M', v), area: true },
                { v: H.ventas.slice(0, 11).concat(B.R).map(v => v * B.mrrShare), c: '#5B42F3', name: 'MRR (contratos)', f: v => fmt('M', v) }],
       ghost: ghost ? [{ from: B.R, v: m.R, c: '#8247E5', name: 'Ventas', f: v => fmt('M', v) }] : null });
+    const otherShare = Math.max(0, 100 - m.top3)
     const conc = hbars(B.top.map(([n, v], i) => ({ n, v, lab: v + ' %', c: ['#8247E5', '#9C6CEB', '#B593F0'][i], t: `${v} % de las ventas: ${fmt('M', m.R * v / 100)} al mes` }))
-      .concat([{ n: 'Otros 1.237 clientes', v: 62, lab: '62 %', c: '#CFC6DF', t: `62 % de las ventas: ${fmt('M', m.R * .62)} al mes` }]), { anim, max: 70, aria: 'Concentración de ingresos por cliente' });
-    return head(`Las ventas crecen <strong>${fmt('sp1', m.yoy)}</strong> contra noviembre 2025, pero tres clientes concentran el <strong>38 %</strong> del ingreso. Si Súper Roble se va, se pierden ${fmt('M', m.R * .17)} al mes.`) +
-      `<div class="kpis">${kpi('MRR, contratos de abastecimiento', N('v.mrr', m.mrr, 'M'), '64 % de las ventas')}${kpi('ARR', N('v.arr', m.arr, 'M'), 'MRR × 12')}${kpi('Ticket promedio', N('v.tk', m.ticket, 'crc'), fmt('n0', m.orders) + ' pedidos al mes')}
+      .concat([{ n: `Otros ${Math.max(0, B.clients - B.top.length).toLocaleString('es-CR')} clientes`, v: otherShare, lab: fx(otherShare, 0) + ' %', c: '#CFC6DF', t: `${fx(otherShare, 0)} % de las ventas: ${fmt('M', m.R * otherShare / 100)} al mes` }]), { anim, max: 70, aria: 'Concentración de ingresos por cliente' });
+    return head(`Las ventas crecen <strong>${fmt('sp1', m.yoy)}</strong> contra noviembre 2025, pero tres clientes concentran el <strong>${fx(m.top3, 0)} %</strong> del ingreso. Si ${escapeHTML(B.top[0][0])} se va, se pierden ${fmt('M', m.R * B.top[0][1] / 100)} al mes.`) +
+      `<div class="kpis">${kpi('MRR, contratos de abastecimiento', N('v.mrr', m.mrr, 'M'), `${fx(B.mrrShare * 100, 0)} % de las ventas`)}${kpi('ARR', N('v.arr', m.arr, 'M'), 'MRR × 12')}${kpi('Ticket promedio', N('v.tk', m.ticket, 'crc'), fmt('n0', m.orders) + ' pedidos al mes')}
       ${kpi('Tasa de conversión', N('v.cv', m.conv, 'p1'), 'Cotizaciones que se vuelven pedido')}${kpi('Crecimiento MoM', N('v.mom', m.mom, 'sp1'), 'Contra octubre', m.mom >= 0 ? 'up' : 'down')}${kpi('Crecimiento YoY', N('v.yoy', m.yoy, 'sp1'), 'Contra nov 2025', m.yoy >= 0 ? 'up' : 'down')}</div>
       <div class="charts">${card('Ventas mensuales', 'Millones de colones. Pasá el mouse por cada mes.', ch, leg([['#8247E5', 'Ventas'], ['#5B42F3', 'MRR'], ...(ghost ? [['#8247E5', 'Escenario simulado', 'dash']] : [])]))}
-      ${card('Concentración de ingresos', 'Top 3 = 38 % de las ventas: riesgo de dependencia.', conc)}</div>`;
+      ${card('Concentración de ingresos', `Top 3 = ${fx(m.top3, 0)} % de las ventas: riesgo de dependencia.`, conc)}</div>`;
   }
   if (a.k === 'clientes') {
     const ch = lineChart({ labels: MES, tips: MESL, anim, aria: 'Churn mensual', yf: v => fx(v, 1) + ' %', min: 0, max: Math.max(2.5, m.churn + .3), extra: ghost ? 1 : 0, xlabels: ghost ? MES.concat('Esc.') : MES,
@@ -923,12 +1344,14 @@ function detailInd(a, m, anim) {
       series: [{ v: hist, c: '#131616', name: 'Caja', f: v => fmt('M', v), area: true },
                { v: proj, off: 11, c: '#C42B45', name: 'Caja proyectada', f: v => fmt('M', v), dash: true, lab: MESL.slice(11).concat(FUT) }],
       after: (X, Y, g) => zero ? `<text class="axm" x="${X(labels.length - 1)}" y="${g.T + 14}" text-anchor="end" style="fill:#C42B45">Caja en cero: ${zero}</text>` : `<text class="axm" x="${X(labels.length - 1)}" y="${g.T + 14}" text-anchor="end" style="fill:#177A52">La caja se sostiene</text>` });
-    const debt = hbars(B.debt.map(([n, v], i) => ({ n, v, lab: v + ' %', c: i ? '#B593F0' : '#8247E5', t: `${v} % de la deuda: ${fmt('M', 980 * v / 100)}` })), { anim, max: 80, L: 110, w: 400, aria: 'Concentración de deuda por acreedor' });
+    const debtTotal = B.debtCP + B.debtLP
+    const mainDebtShare = B.debt[0][1]
+    const debt = hbars(B.debt.map(([n, v], i) => ({ n, v, lab: v + ' %', c: i ? '#B593F0' : '#8247E5', t: `${v} % de la deuda: ${fmt('M', debtTotal * v / 100)}` })), { anim, max: 80, L: 110, w: 400, aria: 'Concentración de deuda por acreedor' });
     return head(m.runway === Infinity ? `Con este escenario la caja <strong>deja de bajar</strong>: el negocio se financia solo y la liquidez sube a ${fmt('n2', m.cr)}.`
       : `La empresa gana plata, pero consume <strong>${fmt('M', m.burn)} de caja al mes</strong> porque cobra lento. Con la caja actual alcanza para <strong>${fmt('n1', m.runway)} meses</strong>.`) +
       `<div class="kpis">${kpi('Burn rate neto', N('r.burn', m.burn, 'M'), 'Caja que se consume al mes', m.burn > 0 ? 'down' : 'up')}${kpi('Runway', m.runway === Infinity ? 'Sin límite' : N('r.run', m.runway, 'n1') + '<small>meses</small>', 'Con la caja actual', m.runway < 12 ? 'down' : 'up')}
-      ${kpi('Caja disponible', N('r.cash', m.cash, 'M'), 'Bancos y efectivo')}${kpi('Liquidez corriente', N('r.cr', m.cr, 'n2'), 'Activo ÷ pasivo corriente', m.cr < 1.5 ? 'warn' : 'up')}${kpi('Concentración de deuda', N('r.dc', 62, 'p0'), 'En un solo banco', 'warn')}${kpi('Deuda total', N('r.debt', 980, 'M'), fmt('M', B.debtCP) + ' a corto plazo')}</div>
-      <div class="charts">${card('Caja y proyección', 'Millones de colones. La línea punteada sigue el burn actual.', ch, leg([['#131616', 'Caja real'], ['#C42B45', 'Proyección', 'dash']]))}${card('Concentración de deuda', 'Deuda total ₡980 M por acreedor.', debt)}</div>`;
+      ${kpi('Caja disponible', N('r.cash', m.cash, 'M'), 'Bancos y efectivo')}${kpi('Liquidez corriente', N('r.cr', m.cr, 'n2'), 'Activo ÷ pasivo corriente', m.cr < 1.5 ? 'warn' : 'up')}${kpi('Concentración de deuda', N('r.dc', mainDebtShare, 'p0'), `En ${escapeHTML(B.debt[0][0])}`, 'warn')}${kpi('Deuda total', N('r.debt', debtTotal, 'M'), fmt('M', B.debtCP) + ' a corto plazo')}</div>
+      <div class="charts">${card('Caja y proyección', 'Millones de colones. La línea punteada sigue el burn actual.', ch, leg([['#131616', 'Caja real'], ['#C42B45', 'Proyección', 'dash']]))}${card('Concentración de deuda', `Deuda total ${fmt('M', debtTotal)} por acreedor.`, debt)}</div>`;
   }
   if (a.k === 'rent') {
     const W = 640, Hh = 270, L = 50, T = 14, Bt = 52, iw = W - L - 10, ih = Hh - T - Bt;
@@ -940,14 +1363,14 @@ function detailInd(a, m, anim) {
       g += `<rect class="${anim ? 'grow' + (neg ? ' neg' : '') : ''}" style="animation-delay:${i * 70}ms" x="${x}" y="${Math.min(Y(s.m), Y(0))}" width="${w}" height="${Math.max(1, Math.abs(Y(s.m) - Y(0)))}" rx="3" fill="${col}" tabindex="0" ${tip(s.n, `Margen ${fmt('p1', s.m)}, ${fx(s.sh, 1)} % de las ventas`)}/>`;
       g += `<text class="axm" x="${x + w / 2}" y="${neg ? Y(s.m) + 16 : Y(s.m) - 6}" text-anchor="middle" style="font-size:12px">${fx(s.m, 0)}</text>`;
       const words = s.n.split(' '); const l1 = words.slice(0, Math.ceil(words.length / 2)).join(' '), l2 = words.slice(Math.ceil(words.length / 2)).join(' ');
-      g += `<text class="ax" x="${x + w / 2}" y="${Hh - 30}" text-anchor="middle" style="font-size:11.5px">${l1}</text><text class="ax" x="${x + w / 2}" y="${Hh - 15}" text-anchor="middle" style="font-size:11.5px">${l2}</text>`;
+      g += `<text class="ax" x="${x + w / 2}" y="${Hh - 30}" text-anchor="middle" style="font-size:11.5px">${escapeHTML(l1)}</text><text class="ax" x="${x + w / 2}" y="${Hh - 15}" text-anchor="middle" style="font-size:11.5px">${escapeHTML(l2)}</text>`;
     });
     const skuCh = `<div class="scrollx"><svg viewBox="0 0 ${W} ${Hh}" role="img" aria-label="Margen bruto por SKU">${g}</svg></div>`;
     const lastre = m.skus.filter(x => x.m < 0);
-    const tags = `<div class="tags">${m.skus.slice(0, 3).map(s => `<span class="tag"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg>${s.n}</span>`).join('')}
-      ${lastre.map(s => `<span class="tag l"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="5" r="2"/><path d="M12 7v13M5 13a7 7 0 0 0 14 0M8 11h8"/></svg>${s.n}</span>`).join('')}</div>`;
+    const tags = `<div class="tags">${m.skus.slice(0, 3).map(s => `<span class="tag"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg>${escapeHTML(s.n)}</span>`).join('')}
+      ${lastre.map(s => `<span class="tag l"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="5" r="2"/><path d="M12 7v13M5 13a7 7 0 0 0 14 0M8 11h8"/></svg>${escapeHTML(s.n)}</span>`).join('')}</div>`;
     const can = hbars(m.canal.map(c => ({ n: c.n, v: Math.max(0, c.m), lab: fmt('p1', c.m), c: '#5B42F3', t: `Margen ${fmt('p1', c.m)}, ${c.sh} % de las ventas` })), { anim, max: 40, L: 160, w: 420, aria: 'Margen bruto por canal' });
-    return head(lastre.length ? `Café, detergente y aceite sostienen el margen. <strong>${lastre.map(s => s.n.split(' ')[0] + (s.n.includes('UHT') ? ' UHT' : '')).join(' y ')}</strong> se venden con pérdida: cada colón vendido ahí resta.`
+    return head(lastre.length ? `Café, detergente y aceite sostienen el margen. <strong>${escapeHTML(lastre.map(s => s.n.split(' ')[0] + (s.n.includes('UHT') ? ' UHT' : '')).join(' y '))}</strong> se venden con pérdida: cada colón vendido ahí resta.`
       : `Con este escenario <strong>ningún SKU pierde plata</strong>. Café, detergente y aceite siguen siendo las estrellas.`) +
       `<div class="kpis">${kpi('Margen bruto ponderado', N('p.gm', m.gm * 100, 'p1'), 'Todos los productos')}${kpi('Mejor canal', N('p.hr', m.canal[2].m, 'p1'), 'Hoteles y restaurantes', 'up')}${kpi('Canal más grande', N('p.su', m.canal[0].m, 'p1'), 'Supermercados, 46 % de ventas', 'warn')}${kpi('Productos lastre', N('p.ls', lastre.length, 'n0'), lastre.length ? 'Margen negativo' : 'Ninguno', lastre.length ? 'down' : 'up')}</div>
       <div class="charts">${card('Margen por SKU', 'Ocho productos que suman 41 % de las ventas.', skuCh + tags, leg([['#8247E5', 'Estrella', 'sq'], ['#B593F0', 'Normal', 'sq'], ['#C42B45', 'Lastre', 'sq']]))}${card('Margen por canal de venta', 'Margen bruto según dónde se vende.', can)}</div>`;
@@ -955,19 +1378,19 @@ function detailInd(a, m, anim) {
 }
 
 /* ---------- Paneles narrativos: pedido, propuesta, plan, decisión ---------- */
-const BURN_JUN = H.burn[6];
+const burnJune = () => H.burn[6];
 function narrSummary(a, m, i) {
   const cue = `<div class="sum-cue">Tocá para abrir <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg></div>`;
-  if (a.k === 'intro') return `<h2 class="sum-title">${a.t}</h2><p class="sum-quote">«Vendemos más que nunca, pero cada mes hay menos plata en el banco.»</p>
-    <div class="sum-hero"><div class="v">${m.burn > 0 ? N('s.i.burn', m.burn, 'M') : '₡0 M'}</div><div class="l">de caja se pierden cada mes</div><div class="cmp">En junio eran ${fmt('M', BURN_JUN)}</div></div>
+  if (a.k === 'intro') return `<h2 class="sum-title">${escapeHTML(a.t)}</h2><p class="sum-quote">«${escapeHTML(REPORT_COPY.quote)}»</p>
+    <div class="sum-hero"><div class="v">${m.burn > 0 ? N('s.i.burn', m.burn, 'M') : '₡0 M'}</div><div class="l">de caja se pierden cada mes</div><div class="cmp">En junio eran ${fmt('M', burnJune())}</div></div>
     <div class="sum-spark">${spark(H.burn.slice(0, 11).concat(m.burn), '#C42B45')}<div class="sk-l">Caja consumida por mes</div></div>${cue}`;
   const mp = model(PROPUESTA);
-  if (a.k === 'prop') return `<h2 class="sum-title">${a.t}</h2><span class="badge-int">Interactivo</span><div class="sum-hero"><div class="v">3</div><div class="l">medidas para que la caja deje de bajar</div></div>
-    <ul class="sum-list"><li>Cobrar a 30 días</li><li>Precio +2 %, costo −2 %</li><li>Menos dependencia de 3 clientes</li></ul>
+  if (a.k === 'prop') return `<h2 class="sum-title">${escapeHTML(a.t)}</h2><span class="badge-int">Interactivo</span><div class="sum-hero"><div class="v">3</div><div class="l">medidas para que la caja deje de bajar</div></div>
+    <p class="sum-find">${escapeHTML(REPORT_COPY.recommendation)}</p>
     <div class="sum-mini"><div>Salud con propuesta<b>${M0.health} → ${mp.health}</b></div><div>Runway<b>${mp.runway === Infinity ? 'Sin límite' : fmt('n0', mp.runway) + ' meses'}</b></div></div>${cue}`;
-  if (a.k === 'plan') return `<h2 class="sum-title">${a.t}</h2><div class="sum-hero"><div class="v">90<small style="font-size:.45em;color:var(--ink3);margin-left:6px">días</small></div><div class="l">cuatro pasos con responsable y meta</div></div>
+  if (a.k === 'plan') return `<h2 class="sum-title">${escapeHTML(a.t)}</h2><div class="sum-hero"><div class="v">90<small style="font-size:.45em;color:var(--ink3);margin-left:6px">días</small></div><div class="l">cuatro pasos con responsable y meta</div></div>
     <ol class="sum-list"><li>Política de cobro</li><li>Renegociar leche y azúcar</li><li>Ajuste de precio</li><li>Cuentas nuevas</li></ol>${cue}`;
-  return `<h2 class="sum-title">${a.t}</h2><div class="sum-hero"><div class="v">A, B o C</div><div class="l">Elegí cómo seguir</div></div>
+  return `<h2 class="sum-title">${escapeHTML(a.t)}</h2><div class="sum-hero"><div class="v">A, B o C</div><div class="l">Elegí cómo seguir</div></div>
     <div class="sum-mini" style="grid-template-columns:1fr"><div>Recomendación de Syderal<b>Opción A</b></div></div>${cue}`;
 }
 function narrDetail(a, m, anim) {
@@ -976,13 +1399,13 @@ function narrDetail(a, m, anim) {
     const causes = [[1, 'Ventas que dependen de 3 clientes', 'ventas'], [3, 'Cobro cada vez más lento', 'oper'], [4, 'Caja que baja y deuda concentrada', 'riesgo'], [5, 'Productos que se venden con pérdida', 'rent']];
     const ch = lineChart({ labels: MES, tips: MESL, anim, aria: 'Caja consumida por mes', yf: v => fx(v, 0), min: 0, max: 25, h: 220,
       series: [{ v: H.burn.slice(0, 11).concat(m.burn), c: '#C42B45', name: 'Caja consumida', f: v => fmt('M', v), area: true }],
-      after: (X, Y) => `<text class="axm" x="${X(6)}" y="${Y(BURN_JUN) - 14}" text-anchor="middle">Junio ${fmt('M', BURN_JUN)}</text>` });
-    return `<div class="d-head"><div><h2>${a.t}</h2><p class="d-find">Reunión con gerencia general, 12 de noviembre 2026.</p></div>${fold}</div>
-      <blockquote class="quote">«Vendemos más que nunca, pero cada mes hay menos plata en el banco. ¿Qué está pasando y qué hacemos?»</blockquote>
-      <div class="intro-grid"><div class="headline"><div class="hv">${m.burn > 0 ? N('i.burn', m.burn, 'M') : '₡0 M'}</div><div class="hl">de caja se pierden cada mes</div><div class="hc">En junio eran ${fmt('M', BURN_JUN)}. Las ventas crecieron ${fmt('sp1', m.yoy)} en el mismo año.</div></div>
+      after: (X, Y) => `<text class="axm" x="${X(6)}" y="${Y(burnJune()) - 14}" text-anchor="middle">Junio ${fmt('M', burnJune())}</text>` });
+    return `<div class="d-head"><div><h2>${escapeHTML(a.t)}</h2><p class="d-find">Reunión con gerencia general, ${escapeHTML(REPORT_META.meetingDate)}.</p></div>${fold}</div>
+      <blockquote class="quote">«${escapeHTML(REPORT_COPY.quote)}»</blockquote>
+      <div class="intro-grid"><div class="headline"><div class="hv">${m.burn > 0 ? N('i.burn', m.burn, 'M') : '₡0 M'}</div><div class="hl">de caja se pierden cada mes</div><div class="hc">En junio eran ${fmt('M', burnJune())}. Las ventas crecieron ${fmt('sp1', m.yoy)} en el mismo año.</div></div>
       ${card('Caja consumida por mes', 'Millones de colones, dic 2025 a nov 2026.', ch)}</div>
       <h3 class="sec">Datos y causas</h3>
-      <div class="dc-grid"><div class="card"><h3>Datos que usamos</h3><ul class="plain"><li>ERP de ventas: 11.480 pedidos de noviembre y 12 meses de historia</li><li>Cartera de 1.240 clientes activos y encuesta NPS de octubre</li><li>Inventario, cuentas por cobrar y por pagar al 30 de noviembre</li><li>Estados financieros de noviembre 2026</li></ul></div>
+      <div class="dc-grid"><div class="card"><h3>Datos que usamos</h3><ul class="plain"><li>ERP de ventas: ${fmt('n0', B.orders)} pedidos de ${escapeHTML(REPORT_META.period)} y 12 meses de historia</li><li>Cartera de ${fmt('n0', B.clients)} clientes activos y encuesta NPS</li><li>Inventario, cuentas por cobrar y por pagar al ${escapeHTML(REPORT_META.reportDate)}</li><li>Estados financieros de ${escapeHTML(REPORT_META.period)}</li></ul></div>
       <div class="card"><h3>Causas que encontramos</h3><div class="causes">${causes.map(([i, t, k]) => `<button type="button" class="cause" data-goto="${i}"><span class="dot s-${lvl(m.sc[k])}"></span>${t}<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg></button>`).join('')}</div></div></div>`;
   }
   if (a.k === 'prop') {
@@ -992,7 +1415,7 @@ function narrDetail(a, m, anim) {
       ['Precio +2 % y costo −2 %', 'Ajuste de precio en supermercados y renegociación con proveedores de leche UHT y azúcar. Ningún SKU queda con pérdida.', 'Rentabilidad'],
       ['Bajar la dependencia de 3 clientes', 'Meta: top 3 por debajo de 30 % en 12 meses, creciendo en pulperías y hoteles, que dejan más margen.', 'Ventas']];
     const cmp = (l, a0, a1, f) => `<tr><td>${l}</td><td>${a0}</td><td><b>${a1}</b></td></tr>`;
-    return `<div class="d-head"><div><h2>${a.t}</h2><span class="badge-int">Interactivo</span><p class="d-find">Tres medidas que atacan las causas. Ninguna requiere inversión nueva.</p></div>${fold}</div>
+    return `<div class="d-head"><div><h2>${escapeHTML(a.t)}</h2><span class="badge-int">Interactivo</span><p class="d-find">${escapeHTML(REPORT_COPY.recommendation)}</p></div>${fold}</div>
       <div class="meds">${meds.map(([t, d, ar], i) => `<div class="med"><span class="mn">${i + 1}</span><h3>${t}</h3><p>${d}</p><span class="ma">Mueve: ${ar}</span></div>`).join('')}</div>
       <div class="prop-grid"><div class="card"><h3>Qué cambia con la propuesta</h3><p class="cs">Calculado con el mismo modelo del simulador.</p>
       <table class="cmpt"><thead><tr><td></td><td>Hoy</td><td>Con propuesta</td></tr></thead><tbody>
@@ -1007,14 +1430,14 @@ function narrDetail(a, m, anim) {
     let g = ''; for (let k = 0; k <= 12; k += 2) g += `<line class="gl" x1="${L + k * wk}" x2="${L + k * wk}" y1="20" y2="${30 + steps.length * 46}"/><text class="ax" x="${L + k * wk}" y="14" text-anchor="middle">Sem ${k || 1}</text>`;
     steps.forEach(([t, o, k, a0, a1], i) => { const y = 30 + i * 46; g += `<text x="0" y="${y + 17}" style="font-size:13.5px;font-weight:600;fill:#131616">${i + 1}. ${t}</text><text class="ax" x="0" y="${y + 33}">${o}</text>
       <rect class="${anim ? 'growx' : ''}" style="animation-delay:${i * 120}ms" x="${L + a0 * wk}" y="${y + 6}" width="${(a1 - a0) * wk}" height="24" rx="5" fill="${i % 2 ? '#5B42F3' : '#8247E5'}" tabindex="0" ${tip(t, `Semanas ${a0 + 1} a ${a1}. Responsable: ${o}. Meta: ${k}`)}/>`; });
-    return `<div class="d-head"><div><h2>${a.t}</h2><p class="d-find">Cuatro pasos en 90 días. Cada uno tiene responsable y una meta que se mide en este mismo reporte.</p></div>${fold}</div>
+    return `<div class="d-head"><div><h2>${escapeHTML(a.t)}</h2><p class="d-find">Cuatro pasos en 90 días. Cada uno tiene responsable y una meta que se mide en este mismo reporte.</p></div>${fold}</div>
       ${card('Cronograma', 'Semanas a partir de la aprobación. Pasá el mouse por cada barra.', `<div class="scrollx"><svg viewBox="0 0 ${W} ${40 + steps.length * 46}" role="img" aria-label="Cronograma del plan de acción">${g}</svg></div>`)}
       <div class="steps">${steps.map(([t, o, k], i) => `<div class="stp"><span class="mn">${i + 1}</span><div><h3>${t}</h3><p>Responsable: ${o}<br>Meta: ${k}</p></div></div>`).join('')}</div>
       <p class="d-find" style="margin-top:16px">Syderal actualiza este reporte cada mes para medir el avance contra cada meta.</p>`;
   }
   // Decisión
   const sel = state.decision;
-  return `<div class="d-head"><div><h2>${a.t}</h2><p class="d-find">Elegí una opción para ver su efecto. Los números salen del mismo modelo del simulador.</p></div>${fold}</div>
+  return `<div class="d-head"><div><h2>${escapeHTML(a.t)}</h2><p class="d-find">Elegí una opción para ver su efecto. Los números salen del mismo modelo del simulador.</p></div>${fold}</div>
     <div class="opts" role="radiogroup" aria-label="Opciones de decisión">${OPCIONES.map(o => { const mo = model(o.s); return `<button type="button" class="opt ${sel === o.id ? 'sel' : ''}" role="radio" aria-checked="${sel === o.id}" data-opt="${o.id}">
       <span class="oid">${o.id}</span>${o.id === 'A' ? '<span class="rec">Recomendada</span>' : ''}<h3>${o.t}</h3><p>${o.d}</p>
       <dl><div><dt>Salud</dt><dd class="s-${lvl(mo.health)}">${mo.health}</dd></div><div><dt>Runway</dt><dd>${mo.runway === Infinity ? 'Sin límite' : fmt('n0', mo.runway) + ' meses'}</dd></div><div><dt>Utilidad neta</dt><dd>${fmt('M1', mo.ni)}</dd></div></dl></button>`; }).join('')}</div>
@@ -1047,7 +1470,7 @@ function back(m, anim) {
     g += `<text class="axm" x="${x + w / 2}" y="${Y(top) - 7}" text-anchor="middle" style="font-size:12.5px">${t ? fx(v, 1) : '−' + fx(-v, 1)}</text>`;
     const words = n.split(' '); g += `<text class="ax" x="${x + w / 2}" y="${Hh - 26}" text-anchor="middle" style="font-size:11.5px">${words[0]}</text>${words[1] ? `<text class="ax" x="${x + w / 2}" y="${Hh - 11}" text-anchor="middle" style="font-size:11.5px">${words[1]}</text>` : ''}`;
   });
-  const wf = `<div class="scrollx"><svg viewBox="0 0 ${W} ${Hh}" role="img" aria-label="Estado de resultados en cascada, noviembre 2026">${g}</svg></div>`;
+  const wf = `<div class="scrollx"><svg viewBox="0 0 ${W} ${Hh}" role="img" aria-label="Estado de resultados en cascada, ${escapeHTML(REPORT_META.period)}">${g}</svg></div>`;
   const row = (l, v, pc, t) => `<tr class="${t ? 't' : ''}"><td>${l}</td><td>${fmt('M1', v)}${pc ? `<span class="pc">${fmt('p1', v / m.R * 100)}</span>` : ''}</td></tr>`;
   const er = `<table>${row('Ingresos', m.R)}${row('Costo de ventas (COGS)', -m.C, 1)}${row('Utilidad bruta', m.GP, 1, 1)}${row('Gastos operativos', -m.opex, 1)}${row('EBITDA', m.ebitda, 1, 1)}${row('Utilidad operativa', m.ebit, 1)}${row('Utilidad neta', m.ni, 1, 1)}</table>`;
   const cogs = `<table>${row('Compras de mercadería', m.compras, 1)}${row('Flete de importación', m.flete, 1)}${row('Mermas y vencidos', m.merma, 1)}${row('COGS total', m.C, 1, 1)}</table>`;
@@ -1058,26 +1481,114 @@ function back(m, anim) {
     <table>${row('Activos totales', m.assets, 0, 1)}${row('Pasivos totales', m.liab)}${row('Patrimonio', m.equity)}</table>`;
   const ox = `<table>${row('Logística', m.logist)}${row('Personal', m.personal)}${row('Administración', m.admin)}${row('OPEX del mes', m.opex, 0, 1)}${row('CAPEX del mes (camiones refrigerados)', B.capex, 0, 1)}</table>`;
   const wc = `<table>${row('Activo corriente', m.ca)}${row('Pasivo corriente', m.cl)}${row('Capital de trabajo neto', m.nwc, 0, 1)}${row('Capital de trabajo operativo', m.wcOp)}</table><p class="cs" style="margin-top:8px">Operativo = cuentas por cobrar + inventario − cuentas por pagar.</p>`;
-  return `<div class="d-head" style="position:relative"><div><h2>Finanzas core</h2><p class="d-find" style="margin-top:4px">Noviembre 2026, millones de colones. Utilidad neta de <strong>${fmt('M1', m.ni)}</strong> sobre ${fmt('M', m.R)} de ventas: margen neto de <strong>${fmt('p1', m.ni / m.R * 100)}</strong>.${simOn() ? ' Valores del escenario simulado.' : ''}</p></div>
+  return `<div class="d-head" style="position:relative"><div><h2>Finanzas core</h2><p class="d-find" style="margin-top:4px">${escapeHTML(REPORT_META.period)}, millones de colones. Utilidad neta de <strong>${fmt('M1', m.ni)}</strong> sobre ${fmt('M', m.R)} de ventas: margen neto de <strong>${fmt('p1', m.ni / m.R * 100)}</strong>.${simOn() ? ' Valores del escenario simulado.' : ''}</p></div>
     <button class="fold-btn" type="button" data-flip><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M15 18l-6-6 6-6"/></svg>Volver al frente</button></div>
     <div class="back-grid">${card('P&amp;L en cascada', 'De los ingresos a la utilidad neta. Pasá el mouse por cada barra.', wf, leg([['#131616', 'Ingresos', 'sq'], ['#C42B45', 'Resta', 'sq'], ['#8247E5', 'Subtotal', 'sq']]))}
     ${card('Los 4 márgenes', 'Porcentaje de las ventas y meta del sector distribución.', `<div class="gauges">${gauge('Margen bruto', m.gm * 100, 24, 'b.gm', anim)}${gauge('Margen EBITDA', m.ebitda / m.R * 100, 7, 'b.em', anim)}${gauge('Margen operativo', m.ebit / m.R * 100, 5, 'b.om', anim)}${gauge('Margen neto', m.ni / m.R * 100, 3, 'b.nm', anim)}</div>`)}</div>
-    <div class="fichas">${card('Estado de resultados', 'Noviembre 2026.', `<div class="ficha">${er}</div>`)}${card('COGS', 'Qué compone el costo de ventas.', `<div class="ficha">${cogs}</div>`)}${card('Cashflow', 'Movimiento de caja del mes.', `<div class="ficha">${cf}</div>`)}
-    ${card('Balance general', 'Al 30 de noviembre 2026. Arriba activos, abajo pasivos y patrimonio.', `<div class="ficha">${bal}</div>`)}${card('OPEX / CAPEX', 'Gasto operativo e inversión del mes.', `<div class="ficha">${ox}</div>`)}${card('Working capital', 'Capital de trabajo al cierre.', `<div class="ficha">${wc}</div>`)}</div>${hz(HZ.back(m), '<button class="hz-go" type="button" data-goto="6">Ver la propuesta</button>')}`;
+    <div class="fichas">${card('Estado de resultados', `${escapeHTML(REPORT_META.period)}.`, `<div class="ficha">${er}</div>`)}${card('COGS', 'Qué compone el costo de ventas.', `<div class="ficha">${cogs}</div>`)}${card('Cashflow', 'Movimiento de caja del mes.', `<div class="ficha">${cf}</div>`)}
+    ${card('Balance general', `Al ${escapeHTML(REPORT_META.reportDate)}. Arriba activos, abajo pasivos y patrimonio.`, `<div class="ficha">${bal}</div>`)}${card('OPEX / CAPEX', 'Gasto operativo e inversión del mes.', `<div class="ficha">${ox}</div>`)}${card('Working capital', 'Capital de trabajo al cierre.', `<div class="ficha">${wc}</div>`)}</div>${hz(HZ.back(m), '<button class="hz-go" type="button" data-goto="6">Ver la propuesta</button>')}`;
 }
 
 /* ---------- Construcción del frente ---------- */
 const front = $('#front');
+function renderNavigation() {
+  const sections = [
+    { title: '', items: [{ index: '00', label: 'Resumen ejecutivo', overview: true }] },
+    { title: 'CONTEXTO', items: [{ index: '01', panel: 0 }] },
+    { title: 'ANÁLISIS', items: PANELS.slice(1, 6).map((panel, offset) => ({ index: String(offset + 2).padStart(2, '0'), panel: offset + 1 })) },
+    { title: 'PLAN DE ACCIÓN', items: PANELS.slice(6).map((panel, offset) => ({ index: String(offset + 7).padStart(2, '0'), panel: offset + 6 })) },
+    { title: 'FINANZAS CORE', items: [{ index: '↗', finance: true }] },
+  ]
+  $('#sectionNav').innerHTML = sections.map(group => `${group.title ? `<div class="nav-caption">${group.title}</div>` : ''}
+    ${group.items.map(item => `<button type="button" class="nav-item ${item.overview ? 'nav-overview active' : ''}" ${item.overview ? 'data-overview' : item.finance ? 'data-finance' : `data-panel="${item.panel}"`}>
+      <span class="nav-index">${item.index}</span><span>${escapeHTML(item.overview ? item.label : item.finance ? 'Estado de resultados y balance' : PANELS[item.panel].t)}</span>
+    </button>`).join('')}`).join('') + '<div class="nav-bottom">Syderal Technologies<br>Reporte confidencial · Datos de ejemplo</div>'
+}
+function renderOverview() {
+  const salesChart = lineChart({
+    labels: MES,
+    tips: MESL,
+    anim: false,
+    aria: 'Ventas mensuales, diciembre 2025 a noviembre 2026',
+    yf: value => fmt('M', value),
+    min: 380,
+    max: 520,
+    h: 225,
+    series: [{ v: H.ventas.slice(0, 11).concat(M.R), c: '#355B75', name: 'Ventas', f: value => fmt('M', value), area: true }],
+  })
+  const cashChart = lineChart({
+    labels: MES,
+    tips: MESL,
+    anim: false,
+    aria: 'Caja disponible mensual, diciembre 2025 a noviembre 2026',
+    yf: value => fmt('M', value),
+    min: Math.floor(Math.min(...H.cash) / 20) * 20,
+    max: Math.ceil(Math.max(...H.cash) / 20) * 20,
+    h: 225,
+    series: [{ v: H.cash, c: '#4C8B7C', name: 'Caja disponible', f: value => fmt('M', value), area: true }],
+  })
+  const status = LVLTXT[lvl(M.health)]
+  $('#overviewPage').innerHTML = `
+    <div class="overview-head">
+    <div><p class="eyebrow">REPORTE FINANCIERO · ${escapeHTML(REPORT_META.period)}</p><h2>Panorama ejecutivo</h2><p>${escapeHTML(REPORT_COPY.summary)}</p></div>
+      <span class="overview-period">${escapeHTML(REPORT_META.clientName)} · Corte ${escapeHTML(REPORT_META.reportDate)}</span>
+    </div>
+    <div class="overview-kpis">
+      <div class="overview-kpi"><label>Ingresos</label><strong>${fmt('M', M.R)}</strong><small>${fmt('sp1', M.yoy)} interanual</small></div>
+      <div class="overview-kpi"><label>Utilidad neta</label><strong>${fmt('M1', M.ni)}</strong><small>${fmt('p1', M.ni / M.R * 100)} margen neto</small></div>
+      <div class="overview-kpi"><label>Consumo de caja mensual</label><strong>${fmt('M', M.burn)}</strong><small>${M.runway === Infinity ? 'La caja no disminuye en este escenario' : `Liquidez estimada: ${fmt('n1', M.runway)} meses`}</small></div>
+      <div class="overview-kpi"><label>Salud financiera</label><strong>${M.health}<small class="score-total"> / 100</small></strong><small>${status} · modelo integral</small></div>
+    </div>
+    <div class="overview-grid">
+      <article class="overview-card"><h3>Ingresos mensuales</h3><p class="sub">Millones de colones · dic 2025 a nov 2026</p>${salesChart}</article>
+      <article class="overview-card"><h3>Caja disponible</h3><p class="sub">Millones de colones · tendencia histórica</p>${cashChart}</article>
+      <article class="overview-card overview-insight">
+        <h3>Lectura del periodo</h3><span class="insight-status s-${lvl(M.sc.riesgo)}">${LVLTXT[lvl(M.sc.riesgo)]} · Riesgo y liquidez</span>
+        <p>${M.burn > 0 ? `La empresa es rentable, pero consume ${fmt('M', M.burn)} de caja al mes. El plazo estimado de liquidez es ${fmt('n1', M.runway)} meses.` : 'En el escenario actual, la caja no disminuye.'}</p>
+        <button class="overview-link" type="button" data-open-panel="4">Ver análisis de liquidez <span aria-hidden="true">→</span></button>
+      </article>
+      <article class="overview-card overview-insight">
+        <h3>Recomendación de Syderal</h3><p>${escapeHTML(REPORT_COPY.recommendation)}</p>
+        <button class="overview-link" type="button" data-open-panel="6">Revisar propuesta <span aria-hidden="true">→</span></button>
+      </article>
+      <article class="overview-card overview-insight">
+        <h3>Conclusión ejecutiva</h3><p>${escapeHTML(REPORT_COPY.conclusion)}</p>
+      </article>
+    </div>
+    <footer class="overview-footer"><span>Syderal Technologies · Reporte confidencial</span><span>${escapeHTML(REPORT_META.title)}</span></footer>`
+}
+function renderMetadata() {
+  document.title = `${REPORT_META.title} | Syderal Technologies`
+  document.querySelector('.rep-k').textContent = 'Reporte para cliente'
+  document.querySelector('.rep-t').textContent = REPORT_META.clientName
+  document.querySelector('.per').textContent = `Corte: ${REPORT_META.reportDate}`
+  $('#tbTitle').textContent = REPORT_META.title
+  $('#tbSub').textContent = `${REPORT_META.clientName} · ${REPORT_META.period}`
+}
+function syncWorkspace() {
+  const hasOpenPanel = state.open.length > 0
+  const showDetails = hasOpenPanel || state.flipped
+  $('#overviewPage').hidden = showDetails
+  $('#desk').hidden = !showDetails
+  document.querySelectorAll('#sectionNav [data-overview]').forEach(button => button.classList.toggle('active', !showDetails))
+  document.querySelectorAll('#sectionNav [data-panel]').forEach(button => {
+    button.classList.toggle('active', hasOpenPanel && state.open.includes(+button.dataset.panel))
+  })
+  document.querySelectorAll('#sectionNav [data-finance]').forEach(button => button.classList.toggle('active', state.flipped))
+}
 function buildFront() {
-  front.innerHTML = PANELS.map((a, i) => `<section class="panel k-${a.k}" data-i="${i}" style="--i:${i}" aria-label="${a.t}">
+  front.innerHTML = PANELS.map((a, i) => `<section class="panel k-${a.k}" data-i="${i}" style="--i:${i}" aria-label="${escapeHTML(a.t)}">
     <div class="p-sum"></div><div class="p-spine" aria-hidden="true"><span class="dot"></span><span class="vt">${SHORT[a.k]}</span><span class="sv"></span></div>
-    <div class="p-det" role="region" aria-label="Detalle de ${a.t}"></div><div class="crease"></div><div class="shade"></div>
-    <button class="p-hit" type="button" aria-expanded="false" aria-label="Abrir ${a.t}"></button></section>`).join('');
+    <div class="p-det" role="region" aria-label="Detalle de ${escapeHTML(a.t)}"></div><div class="crease"></div><div class="shade"></div>
+    <button class="p-hit" type="button" aria-expanded="false" aria-label="Abrir ${escapeHTML(a.t)}"></button></section>`).join('');
   renderFront(true);
 }
 function renderFront(fromZero) {
   front.querySelectorAll('.panel').forEach((p, i) => {
     const a = PANELS[i], ind = IND.has(a.k);
+    p.setAttribute('aria-label', a.t);
+    p.querySelector('.p-det').setAttribute('aria-label', `Detalle de ${a.t}`);
+    p.querySelector('.p-hit').setAttribute('aria-label', `Abrir ${a.t}`);
     p.querySelector('.p-sum').innerHTML = `<span class="pnum">${String(i + 1).padStart(2, '0')}</span>` + (ind ? summary(a, M) : narrSummary(a, M, i));
     p.querySelector('.p-spine .sv').textContent = ind ? spineVal(a, M) : { intro: fmt('M', M.burn) + ' al mes', prop: '3 medidas', plan: '90 días', dec: state.decision ? 'Opción ' + state.decision : 'Por elegir' }[a.k];
     p.querySelector('.p-spine .dot').className = 'dot ' + (ind ? 's-' + lvl(M.sc[a.k]) : 'nar');
@@ -1095,35 +1606,11 @@ function renderBack(anim) { const el = $('#backIn'); el.innerHTML = back(M, anim
 const env = $('#env');
 function setFlap(p) { env.style.setProperty('--fp', p); }
 async function openReport() {
-  if (state.opened || state.busy) return; state.busy = true;
-  const t = RM ? 0 : 1;
-  env.style.transition = 'transform .5s var(--ease)';
-  const f0 = +env.style.getPropertyValue('--fp') || 0;
-  if (!RM) await new Promise(res => { const t0 = performance.now(); const st = n => { const q = clamp((n - t0) / 450, 0, 1); setFlap(f0 + (1 - f0) * q * q); q < 1 ? requestAnimationFrame(st) : res(); }; requestAnimationFrame(st); });
-  setFlap(1);
-  // el sello vuela hasta la barra
-  $('#report').hidden = false; document.body.classList.add('opened');
-  front.className = 'face front overview unfolding';
-  const from = $('#envSeal').getBoundingClientRect(), to = $('#miniSeal').getBoundingClientRect();
-  $('#miniSeal').style.visibility = 'hidden';
-  if (!RM) {
-    const fly = $('#envSeal').cloneNode(true); fly.className = 'seal seal-fly'; fly.removeAttribute('id');
-    Object.assign(fly.style, { left: from.left + 'px', top: from.top + 'px', width: from.width + 'px', height: from.height + 'px', margin: 0, transform: 'none' });
-    document.body.appendChild(fly); $('#envSeal').style.opacity = 0;
-    $('#envStage').animate([{ opacity: 1, transform: 'none' }, { opacity: 0, transform: 'translateY(60px) scale(.94)' }], { duration: 500, easing: 'ease-in', fill: 'forwards' });
-    const sx = to.width / from.width;
-    await fly.animate([{ transform: 'none' }, { transform: `translate(${(to.left - from.left) * .5}px, ${(to.top - from.top) * .5 - 80}px) scale(${(1 + sx) / 2}) rotate(-12deg)` },
-      { transform: `translate(${to.left - from.left}px, ${to.top - from.top}px) scale(${sx}) rotate(0)` }], { duration: 900, easing: 'cubic-bezier(.5,0,.2,1)', fill: 'forwards' }).finished;
-    fly.remove();
-  }
-  $('#miniSeal').style.visibility = '';
-  paintSeals(M, true);
-  $('#envStage').hidden = true;
+  if (state.opened || state.busy) return
+  $('#report').hidden = false
+  $('#envStage').hidden = true
+  document.body.classList.add('opened')
   state.opened = true;
-  await wait(RM ? 0 : 1900);
-  front.classList.remove('unfolding');
-  state.busy = false;
-  kfocus(front.querySelector('.p-hit'));
 }
 async function closeReport() {
   if (!state.opened || state.busy) return; state.busy = true;
@@ -1167,12 +1654,284 @@ function applyOpen() {
     if (!on && was) p.querySelector('.p-det').innerHTML = '';
   });
   const names = state.open.map(i => PANELS[i].t);
-  $('#tbTitle').textContent = state.flipped ? 'Reverso: finanzas core' : names.length ? names.join(' y ') : 'Reporte de diciembre 2026';
-  $('#tbSub').textContent = state.flipped ? 'Lo que pasa con la plata: resultados, caja y balance.' : names.length === 2 ? 'Comparando dos áreas lado a lado.' : names.length ? 'Usá ← → para pasar de panel y Esc para plegar.' : 'Del pedido del cliente a la decisión. Tocá un panel para abrirlo.';
+  $('#tbTitle').textContent = state.flipped ? 'Finanzas core' : names.length ? names.join(' y ') : REPORT_META.title;
+  $('#tbSub').textContent = state.flipped ? 'Estado de resultados, flujo de caja y balance.' : names.length === 2 ? 'Comparación de dos áreas.' : names.length ? 'Detalle del reporte' : 'Indicadores clave y evolución del periodo.';
   const h = $('#cmpHint');
   h.textContent = state.compare ? (state.open.length < 2 ? 'Elegí dos paneles para ponerlos lado a lado' : '') : '';
   h.classList.toggle('on', state.compare && state.open.length < 2);
+  syncWorkspace();
 }
+function field(label, path, value, type = 'text') {
+  const input = type === 'textarea'
+    ? `<textarea required data-edit-path="${path}">${escapeHTML(value)}</textarea>`
+    : `<input type="${type}" data-edit-path="${path}" value="${escapeHTML(value)}" ${type === 'number' ? 'step="any"' : ''} required>`
+  return `<label class="edit-field"><span>${escapeHTML(label)}</span>${input}</label>`
+}
+function editGroup(title, body, open = false) {
+  return `<details class="edit-group" ${open ? 'open' : ''}><summary>${title}</summary><div class="edit-group-body">${body}</div></details>`
+}
+function renderEditor(config) {
+  const metadataFields = [
+    field('Nombre del cliente', 'metadata:clientName', config.metadata.clientName),
+    field('Título del reporte', 'metadata:title', config.metadata.title),
+    field('Periodo analizado', 'metadata:period', config.metadata.period),
+    field('Fecha de corte', 'metadata:reportDate', config.metadata.reportDate),
+    field('Fecha de reunión', 'metadata:meetingDate', config.metadata.meetingDate),
+  ].join('')
+  const textFields = [
+    field('Pregunta del cliente', 'copy:quote', config.copy.quote, 'textarea'),
+    field('Resumen ejecutivo', 'copy:summary', config.copy.summary, 'textarea'),
+    field('Recomendación de Syderal', 'copy:recommendation', config.copy.recommendation, 'textarea'),
+    field('Conclusión ejecutiva', 'copy:conclusion', config.copy.conclusion, 'textarea'),
+  ].join('')
+  const panelFields = config.panels.map((label, index) => field(`Título de sección ${String(index + 1).padStart(2, '0')}`, `panels:${index}`, label)).join('')
+  const baseGroups = [
+    ['Ventas y operaciones', ['R', 'C', 'prev', 'yearAgo', 'orders', 'logist', 'personal', 'admin', 'compras', 'flete', 'merma']],
+    ['Clientes', ['clients', 'cac', 'churn', 'prom', 'pas', 'det', 'rec', 'conv', 'mrrShare']],
+    ['Capital de trabajo', ['inv', 'dso', 'dpo', 'cash', 'debtCP', 'otherCP', 'debtLP', 'fixed', 'grow']],
+    ['Estado de resultados', ['fill', 'da', 'int', 'tax', 'capex', 'princ']],
+  ]
+  const baseFields = baseGroups.map(([title, keys]) => editGroup(title, keys.map(key => field(EDIT_LABELS[key], `base:${key}`, config.base[key], 'number')).join(''))).join('')
+  const historyHeader = `<tr><th>Mes</th>${EDIT_HISTORY_KEYS.map(key => `<th>${EDIT_HISTORY_LABELS[key]}</th>`).join('')}</tr>`
+  const historyRows = MESL.map((month, monthIndex) => `<tr><th>${month}</th>${EDIT_HISTORY_KEYS.map(key => `<td><input type="number" step="any" required value="${config.history[key][monthIndex]}" data-edit-path="history:${key}:${monthIndex}" aria-label="${EDIT_HISTORY_LABELS[key]}, ${month}"></td>`).join('')}</tr>`).join('')
+  const historyFields = `<div class="edit-table-wrap"><table class="edit-table"><thead>${historyHeader}</thead><tbody>${historyRows}</tbody></table></div>`
+  const productRows = config.products.map((item, index) => `<tr><td><input type="text" required value="${escapeHTML(item[0])}" data-edit-path="products:${index}:0" aria-label="Nombre del producto"></td><td><input type="number" step="any" required value="${item[1]}" data-edit-path="products:${index}:1" aria-label="Participación del producto"></td><td><input type="number" step="any" required value="${item[2]}" data-edit-path="products:${index}:2" aria-label="Margen del producto"></td></tr>`).join('')
+  const channelRows = config.channels.map((item, index) => `<tr><td><input type="text" required value="${escapeHTML(item[0])}" data-edit-path="channels:${index}:0" aria-label="Nombre del canal"></td><td><input type="number" step="any" required value="${item[1]}" data-edit-path="channels:${index}:1" aria-label="Participación del canal"></td><td><input type="number" step="any" required value="${item[2]}" data-edit-path="channels:${index}:2" aria-label="Margen del canal"></td></tr>`).join('')
+  const topRows = config.topClients.map((item, index) => `<tr><td><input type="text" required value="${escapeHTML(item[0])}" data-edit-path="topClients:${index}:0" aria-label="Nombre del cliente principal"></td><td><input type="number" step="any" required value="${item[1]}" data-edit-path="topClients:${index}:1" aria-label="Participación del cliente"></td></tr>`).join('')
+  const debtRows = config.debtSources.map((item, index) => `<tr><td><input type="text" required value="${escapeHTML(item[0])}" data-edit-path="debtSources:${index}:0" aria-label="Nombre de la fuente de deuda"></td><td><input type="number" step="any" required value="${item[1]}" data-edit-path="debtSources:${index}:1" aria-label="Participación de la deuda"></td></tr>`).join('')
+  const shareTables = `
+    <div class="edit-table-wrap"><table class="edit-table"><thead><tr><th>Producto</th><th>Participación</th><th>Margen</th></tr></thead><tbody>${productRows}</tbody></table></div>
+    <div class="edit-table-wrap"><table class="edit-table"><thead><tr><th>Canal</th><th>Participación</th><th>Margen</th></tr></thead><tbody>${channelRows}</tbody></table></div>
+    <div class="edit-table-wrap"><table class="edit-table"><thead><tr><th>Cliente principal</th><th>Participación</th></tr></thead><tbody>${topRows}</tbody></table></div>
+    <div class="edit-table-wrap"><table class="edit-table"><thead><tr><th>Fuente de deuda</th><th>Participación</th></tr></thead><tbody>${debtRows}</tbody></table></div>`
+  $('#editFields').innerHTML = `
+    ${editGroup('Datos generales', metadataFields + textFields, true)}
+    ${editGroup('Títulos de las secciones', panelFields)}
+    ${editGroup('Indicadores base', baseFields)}
+    ${editGroup('Historial mensual', historyFields)}
+    ${editGroup('Productos, canales y concentración', shareTables)}`
+  $('#editorError').textContent = ''
+}
+function readEditorConfig() {
+  const config = currentConfig()
+  for (const input of $('#editFields').querySelectorAll('[data-edit-path]')) {
+    const [section, key, index] = input.dataset.editPath.split(':')
+    if (input.type === 'number' && !Number.isFinite(input.valueAsNumber)) {
+      input.reportValidity()
+      throw new Error('Completa todos los valores numéricos antes de guardar.')
+    }
+    const value = input.type === 'number' ? input.valueAsNumber : input.value
+    if (section === 'metadata' || section === 'copy') config[section][key] = value
+    else if (section === 'panels') config.panels[Number(key)] = value
+    else if (section === 'base') config.base[key] = value
+    else if (section === 'history') config.history[key][Number(index)] = value
+    else if (section === 'products' || section === 'channels' || section === 'topClients' || section === 'debtSources') {
+      const row = config[section][Number(key)]
+      const column = Number(index)
+      row[column] = input.type === 'number' ? value : value
+    }
+  }
+  return config
+}
+function isEditorDirty() {
+  try { return JSON.stringify(readEditorConfig()) !== JSON.stringify(editSnapshot) }
+  catch { return true }
+}
+function showNotice(message) {
+  const toast = $('#toast')
+  toast.textContent = message
+  toast.hidden = false
+  clearTimeout(noticeTimer)
+  noticeTimer = setTimeout(() => { toast.hidden = true }, 3800)
+}
+function closeEditor(revoke = true) {
+  $('#editorDialog').hidden = true
+  $('#editFields').innerHTML = ''
+  const token = reportToken
+  reportToken = ''
+  if (token && revoke) {
+    fetch('/api/auth', { method: 'DELETE', headers: { Authorization: `Bearer ${token}` } })
+      .then(response => { if (!response.ok) showNotice('No se pudo cerrar la sesión de edición; vencerá automáticamente.') })
+      .catch(() => showNotice('No se pudo confirmar el cierre de sesión; vencerá automáticamente.'))
+  }
+  $('#editBtn').focus({ preventScroll: true })
+}
+function requestEditorClose() {
+  if (isEditorDirty()) {
+    $('#confirmDialog').hidden = false
+    $('#keepEditing').focus()
+    return
+  }
+  closeEditor()
+}
+function showEditor(config = currentConfig()) {
+  editSnapshot = JSON.parse(JSON.stringify(config))
+  renderEditor(config)
+  $('#editorDialog').hidden = false
+  $('#confirmDialog').hidden = true
+  setTimeout(() => $('#editFields input')?.focus(), 0)
+}
+function openAuth() {
+  $('#authError').textContent = ''
+  $('#authPassword').value = ''
+  $('#authDialog').hidden = false
+  setTimeout(() => $('#authPassword').focus(), 0)
+}
+async function authenticateEditor(event) {
+  event.preventDefault()
+  $('#authError').textContent = ''
+  const button = $('#authForm button[type=submit]')
+  button.disabled = true
+  try {
+    const response = await fetch('/api/auth', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ password: $('#authPassword').value }),
+    })
+    const body = await response.json()
+    if (!response.ok) throw new Error(body.error || 'No se pudo verificar la contraseña.')
+    reportToken = body.token
+    $('#authDialog').hidden = true
+    showEditor(draftConfig || currentConfig())
+    draftConfig = null
+  } catch (error) {
+    $('#authError').textContent = error.message === 'Failed to fetch'
+      ? 'No hay conexión con el servicio seguro de edición.'
+      : error.message
+  } finally {
+    button.disabled = false
+  }
+}
+async function saveEditor() {
+  let config
+  try {
+    config = readEditorConfig()
+    if (!$('#editFields').querySelector('form') && $('#editFields').querySelectorAll(':invalid').length) {
+      $('#editFields').querySelector(':invalid').reportValidity()
+      return
+    }
+  } catch (error) {
+    $('#editorError').textContent = error.message
+    return
+  }
+  $('#editorError').textContent = ''
+  const button = $('#saveEdit')
+  button.disabled = true
+  button.textContent = 'Guardando…'
+  try {
+    const response = await fetch('/api/report', {
+      method: 'PUT',
+      headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${reportToken}` },
+      body: JSON.stringify(config),
+    })
+    const body = await response.json()
+    if (response.status === 401) {
+      draftConfig = config
+      closeEditor(false)
+      openAuth()
+      throw new Error('La sesión venció. Verifica tu contraseña para guardar los cambios.')
+    }
+    if (!response.ok) throw new Error(body.error || 'No se pudieron guardar los cambios.')
+    applyConfig(body)
+    savedConfig = JSON.parse(JSON.stringify(body))
+    editSnapshot = null
+    closeEditor()
+    showNotice('Cambios guardados.')
+  } catch (error) {
+    if (!$('#authDialog').hidden) $('#authError').textContent = error.message
+    else $('#editorError').textContent = error.message === 'Failed to fetch'
+      ? 'No hay conexión con el servidor. Los cambios siguen disponibles en el editor.'
+      : error.message
+  } finally {
+    button.disabled = false
+    button.textContent = 'Guardar cambios'
+  }
+}
+async function loadSavedConfig() {
+  try {
+    const response = await fetch('/api/report')
+    if (!response.ok) throw new Error('No se pudo cargar la configuración guardada.')
+    const config = await response.json()
+    if (config) {
+      applyConfig(config)
+      savedConfig = JSON.parse(JSON.stringify(config))
+    } else savedConfig = currentConfig()
+    $('#loadError').hidden = true
+    $('#pdfBtn').disabled = false
+    $('#editBtn').disabled = false
+  } catch (error) {
+    savedConfig = currentConfig()
+    const reason = error.message === 'Failed to fetch' ? 'No hay conexión con el servidor de reportes.' : error.message
+    $('#loadError').textContent = `${reason || 'No se pudo cargar el reporte.'} Se muestran los datos de ejemplo; la edición y la exportación están deshabilitadas para evitar perder cambios guardados.`
+    $('#loadError').hidden = false
+  }
+}
+function downloadPDF() {
+  const printWindow = window.open('', '_blank')
+  if (!printWindow) { showNotice('Permite las ventanas emergentes para generar el PDF.'); return }
+  const style = [...document.querySelectorAll('style')].map(element => element.textContent).join('\n')
+  const sections = PANELS.map((panel, index) => `<section class="panel open print-section"><div class="p-det">${detail(panel, M, false)}</div></section>`).join('')
+  const finance = `  <section class="print-section finance-print"><div class="back-in">${back(M, false)}</div></section>`
+  const contents = `<div class="print-cover">
+      ${document.querySelector('.syd-logo').outerHTML.replace('class="syd-logo"', 'class="print-logo"')}
+      <p class="eyebrow">REPORTE FINANCIERO · ${escapeHTML(REPORT_META.period)}</p>
+      <h1>${escapeHTML(REPORT_META.title)}</h1>
+      <dl><div><dt>Cliente</dt><dd>${escapeHTML(REPORT_META.clientName)}</dd></div><div><dt>Fecha de corte</dt><dd>${escapeHTML(REPORT_META.reportDate)}</dd></div><div><dt>Reunión</dt><dd>${escapeHTML(REPORT_META.meetingDate)}</dd></div></dl>
+      <h2>Contenido</h2><ol>${PANELS.map(panel => `<li>${escapeHTML(panel.t)}</li>`).join('')}<li>Finanzas core</li></ol>
+    </div>
+    <section class="print-section"><h1>Resumen ejecutivo</h1>${$('#overviewPage').innerHTML}</section>
+    ${sections}${finance}
+    <footer class="print-footer">SYDERAL TECHNOLOGIES · ${escapeHTML(REPORT_META.clientName)} · CONFIDENCIAL</footer>`
+  printWindow.document.open()
+  printWindow.document.write(`<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${escapeHTML(REPORT_META.title)} - Syderal Technologies</title><style>${style}</style></head><body><main id="report" class="pdf-report">${contents}</main><script>window.addEventListener('load',()=>setTimeout(()=>window.print(),350))<\/script></body></html>`)
+  printWindow.document.close()
+  showNotice('Documento listo. En el diálogo de impresión, selecciona «Guardar como PDF».')
+}
+$('#authForm').addEventListener('submit', authenticateEditor)
+$('#editBtn').addEventListener('click', openAuth)
+$('#pdfBtn').addEventListener('click', downloadPDF)
+$('#authClose').addEventListener('click', () => { $('#authDialog').hidden = true; $('#editBtn').focus({ preventScroll: true }) })
+$('#editorClose').addEventListener('click', requestEditorClose)
+$('#cancelEdit').addEventListener('click', requestEditorClose)
+$('#saveEdit').addEventListener('click', saveEditor)
+$('#keepEditing').addEventListener('click', () => { $('#confirmDialog').hidden = true })
+$('#discardChanges').addEventListener('click', () => {
+  $('#confirmDialog').hidden = true
+  closeEditor()
+  editSnapshot = null
+  draftConfig = null
+})
+$('#editorDialog').addEventListener('mousedown', event => { if (event.target === $('#editorDialog')) requestEditorClose() })
+$('#confirmDialog').addEventListener('mousedown', event => { if (event.target === $('#confirmDialog')) $('#confirmDialog').hidden = true })
+document.addEventListener('keydown', event => {
+  const modal = !$('#confirmDialog').hidden ? $('#confirmDialog')
+    : !$('#editorDialog').hidden ? $('#editorDialog')
+      : !$('#authDialog').hidden ? $('#authDialog') : null
+  if (!modal) return
+  if (event.key === 'Escape') {
+    event.preventDefault()
+    event.stopImmediatePropagation()
+    if (modal.id === 'confirmDialog') modal.hidden = true
+    else if (modal.id === 'editorDialog') requestEditorClose()
+    else modal.hidden = true
+    return
+  }
+  if (event.key !== 'Tab') return
+  const focusable = [...modal.querySelectorAll('button:not(:disabled),input:not(:disabled),textarea:not(:disabled),[tabindex]:not([tabindex="-1"])')]
+  if (!focusable.length) return
+  const first = focusable[0]
+  const last = focusable[focusable.length - 1]
+  if (event.shiftKey && document.activeElement === first) {
+    event.preventDefault()
+    last.focus()
+  } else if (!event.shiftKey && document.activeElement === last) {
+    event.preventDefault()
+    first.focus()
+  }
+}, true)
+addEventListener('beforeunload', event => {
+  if (!$('#editorDialog').hidden && isEditorDirty()) { event.preventDefault(); event.returnValue = '' }
+})
 function openPanel(i) {
   if (state.busy || state.flipped) return;
   if (state.compare) {
@@ -1197,6 +1956,29 @@ front.addEventListener('click', e => {
   const hit = e.target.closest('.p-hit'); if (hit) { openPanel(+hit.closest('.panel').dataset.i); return; }
   const fb = e.target.closest('[data-fold]'); if (fb) { const i = +fb.closest('.panel').dataset.i; state.open = state.open.filter(x => x !== i); applyOpen(); front.children[i].querySelector('.p-hit').focus({ preventScroll: true }); }
 });
+$('#sectionNav').addEventListener('click', async event => {
+  const overviewButton = event.target.closest('[data-overview]')
+  const financeButton = event.target.closest('[data-finance]')
+  const panelButton = event.target.closest('[data-panel]')
+  if (overviewButton) { overview(); return }
+  if (financeButton) {
+    if (!state.flipped) await flip()
+    return
+  }
+  if (panelButton) {
+    if (state.flipped) await flip()
+    openPanel(Number(panelButton.dataset.panel))
+  }
+})
+$('#overviewPage').addEventListener('click', async event => {
+  const button = event.target.closest('[data-open-panel]')
+  if (!button) return
+  if (state.flipped) await flip()
+  state.compare = false
+  $('#cmpBtn').setAttribute('aria-pressed', 'false')
+  state.open = [Number(button.dataset.openPanel)]
+  applyOpen()
+})
 $('#cmpBtn').addEventListener('click', () => {
   state.compare = !state.compare; $('#cmpBtn').setAttribute('aria-pressed', state.compare);
   if (!state.compare && state.open.length > 1) state.open = [state.open[state.open.length - 1]];
@@ -1206,6 +1988,10 @@ $('#cmpBtn').addEventListener('click', () => {
 /* ---------- Dar vuelta al papel ---------- */
 async function flip() {
   if (state.busy && state.opened) { /* permitido desde closeReport */ }
+  if (!state.flipped && !$('#overviewPage').hidden) {
+    state.open = [4]
+    applyOpen()
+  }
   const paper = $('#paper');
   const out = RM ? null : paper.animate([{ transform: 'rotateY(0)' }, { transform: 'rotateY(90deg)' }], { duration: 380, easing: 'cubic-bezier(.55,0,.8,.3)' });
   if (out) await out.finished;
@@ -1238,7 +2024,7 @@ function paintSliders() {
   $('#oP').textContent = (sp.p > 0 ? '+' : '') + sp.p + ' %'; $('#oC').textContent = (sp.c > 0 ? '+' : '') + sp.c + ' %';
   $('#oD').textContent = sp.dso + ' días'; $('#oO').textContent = (sp.o > 0 ? '+' : '') + sp.o + ' %';
   $('#uP').textContent = sp.p ? `Volumen estimado ${fmt('sp1', M.vol)}` : 'Volumen estimado sin cambio';
-  $('#uD').textContent = sp.dso === 38 ? 'Hoy cobran a 38 días' : sp.dso < 38 ? `Libera ${fmt('M', (38 - sp.dso) * M.R / 30)} de caja` : `Amarra ${fmt('M', (sp.dso - 38) * M.R / 30)} más en la calle`;
+  $('#uD').textContent = sp.dso === B.dso ? `Hoy cobran a ${B.dso} días` : sp.dso < B.dso ? `Libera ${fmt('M', (B.dso - sp.dso) * M.R / 30)} de caja` : `Amarra ${fmt('M', (sp.dso - B.dso) * M.R / 30)} más en la calle`;
   const d = M.health - M0.health;
   $('#simRes').innerHTML = `Salud <b>${M0.health} → ${M.health}</b> ${d ? `(${d > 0 ? '+' : ''}${d})` : ''}<br>Utilidad neta <b>${fmt('M1', M.ni)}</b><br>Runway <b>${M.runway === Infinity ? 'sin límite' : fmt('n1', M.runway) + ' meses'}</b>`;
 }
@@ -1250,6 +2036,7 @@ function onSim() {
   clearTimeout(simT);
   simT = setTimeout(() => {
     renderFront(false);
+    renderOverview();
     state.open.forEach(i => { const el = front.children[i].querySelector('.p-det'), st = el.scrollTop; el.innerHTML = detail(PANELS[i], M, false); runNums(el, false); el.scrollTop = st; });
     if (state.flipped) { const el = $('#backIn'), st = el.scrollTop; el.innerHTML = back(M, false); runNums(el, false); el.scrollTop = st; }
   }, 40);
@@ -1258,7 +2045,7 @@ Object.values(sims).forEach(s => s.addEventListener('input', onSim));
 $('#simBtn').addEventListener('click', () => toggleSim());
 $('#ribbon').addEventListener('click', () => toggleSim(true));
 $('#simClose').addEventListener('click', () => { toggleSim(false); $('#simBtn').focus(); });
-$('#simReset').addEventListener('click', () => { sims.p.value = 0; sims.c.value = 0; sims.dso.value = 38; sims.o.value = 0; onSim(); });
+$('#simReset').addEventListener('click', () => { sims.p.value = 0; sims.c.value = 0; sims.dso.value = BASE.dso; sims.o.value = 0; onSim(); });
 addEventListener('resize', () => { if (state.simOpen) document.documentElement.style.setProperty('--simh', $('#sim').offsetHeight + 'px'); });
 
 /* ---------- Tooltips ---------- */
@@ -1316,8 +2103,8 @@ function animateSim(target, dur) {
 /* ---------- Recorrido guiado con narración ---------- */
 const mP = () => model(PROPUESTA);
 const TOUR = [
-  { s: 0, cap: m => `La Sabana nos preguntó por qué, si vende más, cada mes tiene menos plata. Hoy pierde ${fmt('M', m.burn)} de caja al mes; en junio eran ${fmt('M', BURN_JUN)}.` },
-  { s: 1, cap: m => `Ventas: crecen ${fmt('sp1', m.yoy)} al año, pero tres clientes concentran el 38 % del ingreso.` },
+  { s: 0, cap: m => `${REPORT_META.clientName} nos preguntó por qué, si vende más, cada mes tiene menos plata. Hoy pierde ${fmt('M', m.burn)} de caja al mes; en junio eran ${fmt('M', burnJune())}.` },
+  { s: 1, cap: m => `Ventas: crecen ${fmt('sp1', m.yoy)} al año, pero tres clientes concentran el ${fx(m.top3, 0)} % del ingreso.` },
   { s: 2, cap: m => `Clientes: cada uno deja ${fmt('x1', m.ltvcac)} lo que cuesta conseguirlo, pero el churn subió a ${fmt('p1', m.churn)}.` },
   { s: 3, cap: m => `Operaciones: el efectivo tarda ${fmt('n0', m.ccc)} días en volver porque los clientes pagan cada vez más tarde.` },
   { s: 4, cap: m => `Riesgo y liquidez: a este ritmo la caja llega a cero en ${FUT[Math.floor(m.runway)]}.` },
@@ -1383,7 +2170,13 @@ document.addEventListener('keydown', e => {
 /* ---------- Inicio ---------- */
 paintSeals(M);
 buildFront();
+renderMetadata();
+renderNavigation();
+renderOverview();
 paintSliders();
+state.opened = true
+document.body.classList.add('opened')
+loadSavedConfig()
 // Ganchos para capturas
 window.__demo = { tour: startTour, stopTour, goStep, overview, open: openReport, panel: openPanel, flip, sim: v => { Object.entries(v).forEach(([k, x]) => sims[k].value = x); onSim(); }, toggleSim, compare: () => $('#cmpBtn').click(), state };
 })();
